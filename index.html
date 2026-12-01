@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Jesus Estrada — AI Software Engineer with 17+ years building web applications with Ruby on Rails, React, Node.js and Python." />
+<meta name="description" content="Jesus Estrada — AI Software Engineer with 15+ years building web solutions" />
 <meta name="color-scheme" content="light dark" />
-<title>Jesus Estrada — AI Software Engineer</title>
+<title>Jesus Estrada — Software Engineer MSc.</title>
 <script>
-  // Apply the saved theme before first paint to avoid a flash of the wrong theme.
   (function () {
     try {
       var theme = localStorage.getItem("theme");
@@ -113,6 +112,11 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .more{margin-top:22px;font-weight:650;color:var(--accent);display:inline-block}
 
 /* Education */
+.expertise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:28px}
+.area{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 22px;border-top:3px solid var(--accent)}
+.area h3{margin:0 0 6px;font-size:1.02rem;letter-spacing:-.02em}
+.area p{margin:0;color:var(--muted);font-size:.93rem}
+.closing p{max-width:820px;font-size:1.03rem;color:var(--ink-2);margin:0 0 14px}
 .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .edu{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
 .edu b{display:block}
@@ -127,6 +131,10 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 :root[data-theme="dark"] .map{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .map{filter:invert(.9) hue-rotate(180deg) brightness(.95)}}
 @media(max-width:760px){.map{height:260px}}
+.quote{margin:0 0 28px;padding:18px 22px 18px 58px;position:relative;max-width:580px;border-radius:16px;background:var(--surface);border-left:4px solid var(--accent)}
+.quote:before{content:"\201C";position:absolute;left:14px;top:2px;font-family:Georgia,"Times New Roman",serif;font-size:4.2rem;line-height:1;color:var(--accent)}
+.quote blockquote{margin:0}
+.quote p{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.22rem;line-height:1.45;color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:.9rem}
 .footer-links{display:flex;gap:18px;color:var(--ink)}
 
@@ -146,9 +154,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top">Jesus Estrada</a>
+    <a class="brand" href="#top">@jestrade</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#education" data-i18n="nav.education">Education</a>
@@ -171,9 +180,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
 <main id="top">
   <section class="hero">
     <div>
-      <div class="eyebrow" data-i18n="hero.eyebrow">AI Software Engineer · Full-stack · Tech Lead</div>
-      <h1 data-i18n="hero.title">Taking products from early concepts to production-ready solutions.</h1>
-      <p class="lead" data-i18n="hero.lead">Software Engineer with 17+ years of experience building web applications with Ruby on Rails, React, Node.js, and Python — and now building AI agents, MCP servers, and custom skills that automate real business work.</p>
+      <div class="eyebrow" data-i18n="hero.eyebrow">AI Software Engineer · Full-stack · Team Lead</div>
+      <h1 data-i18n="hero.title">Jesus Estrada</h1>
+      <p class="lead" data-i18n="hero.lead">I'm a Software Engineer and Team Lead with 15+ years of experience building scalable, user-focused web applications and leading engineering teams. I combine hands-on technical expertise with technical leadership to deliver reliable software, improve engineering practices, and solve complex business problems.</p>
+      <figure class="quote">
+        <blockquote><p data-i18n="quote.text">Every idea has the potential to become a production-ready feature.</p></blockquote>
+      </figure>
       <div class="links">
         <a class="pill primary" href="mailto:jesuestrada@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -200,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
     <div class="visual">
       <img class="photo" src="jesus-estrada.jpg" alt="Portrait of Jesus Estrada" data-i18n-attr="alt:hero.photoAlt" width="260" height="260" />
       <div class="stats">
-        <div class="stat"><b>17+</b><span data-i18n="stats.years">years building for the web</span></div>
+        <div class="stat"><b>15+</b><span data-i18n="stats.years">years building for the web</span></div>
         <div class="stat"><b>M.Sc.</b><span data-i18n="stats.degree">Software Eng. &amp; Computer Science</span></div>
         <div class="stat"><b>76</b><span data-i18n="stats.repos">public repos on GitHub</span></div>
       </div>
@@ -214,7 +226,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
         <div class="about-copy">
           <p data-i18n="about.p1">I've contributed to the success of the companies I've worked for by taking products from early concepts to scalable, production-ready solutions. I've led engineering teams, shaped architectural decisions, mentored developers, and delivered features with a focus on reliability, performance, and maintainability.</p>
           <p data-i18n="about.p2">As a full-stack engineer, I've designed systems from scratch, built user interfaces and APIs, designed databases, established test suites, implemented observability, and configured AI harnesses. I also have experience with Business Intelligence and database administration, and I work closely with Product, Design, Marketing, and Data teams to validate ideas, run experiments, and deliver measurable business results.</p>
-          <p data-i18n="about.p3">Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing Chrome extensions and AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.</p>
+          <p data-i18n="about.p3">Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.</p>
         </div>
       </div>
       <aside class="side">
@@ -237,6 +249,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
           <div class="chips" data-list="languages"></div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="section" id="expertise">
+    <h2 class="section-title" data-i18n="expertise.title">Key areas of expertise</h2>
+    <div class="expertise-grid" id="expertise-grid"></div>
+    <div class="closing">
+      <p data-i18n="expertise.closing1">Throughout my career, I've combined hands-on engineering with technical leadership to deliver high-impact features, improve development processes, and translate complex technical challenges into measurable business outcomes.</p>
+      <p data-i18n="expertise.closing2">I'm passionate about building great products, applying AI to solve real-world problems, mentoring engineers, and continuously exploring better ways to design, build, and operate software.</p>
     </div>
   </section>
 
@@ -267,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
     <div class="links">
       <a class="pill" href="tel:+573005286985">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        +57 (300) 528-6985
+        🇨🇴 +57 (300) 528-6985
       </a>
       <a class="pill primary" href="mailto:jesuestrada@gmail.com" data-i18n="cta.button">Get in touch ↗</a>
     </div>
@@ -298,20 +319,24 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
  */
 const content = {
   en: {
-    title: "Jesus Estrada — AI Software Engineer",
+    title: "Jesus Estrada — Software Engineer MSc.",
     "nav.about": "About", "nav.experience": "Experience", "nav.projects": "Projects", "nav.education": "Education", "nav.contact": "Contact",
     "theme.toggle": "Toggle dark mode",
-    "hero.eyebrow": "AI Software Engineer · Full-stack · Tech Lead",
-    "hero.title": "Taking products from early concepts to production-ready solutions.",
-    "hero.lead": "Software Engineer with 17+ years of experience building web applications with Ruby on Rails, React, Node.js, and Python — and now building AI agents, MCP servers, and custom skills that automate real business work.",
+    "hero.eyebrow": "AI Software Engineer · Full-stack · Team Lead",
+    "hero.title": "Jesus Estrada",
+    "hero.lead": "I'm a Software Engineer and Team Lead with 15+ years of experience building scalable, user-focused web applications and leading engineering teams. I combine hands-on technical expertise with technical leadership to deliver reliable software, improve engineering practices, and solve complex business problems.",
     "hero.photoAlt": "Portrait of Jesus Estrada",
     "links.email": "Email me",
     "stats.years": "years building for the web", "stats.degree": "Software Eng. & Computer Science", "stats.repos": "public repos on GitHub",
     "about.title": "About me",
     "about.p1": "I've contributed to the success of the companies I've worked for by taking products from early concepts to scalable, production-ready solutions. I've led engineering teams, shaped architectural decisions, mentored developers, and delivered features with a focus on reliability, performance, and maintainability.",
     "about.p2": "As a full-stack engineer, I've designed systems from scratch, built user interfaces and APIs, designed databases, established test suites, implemented observability, and configured AI harnesses. I also have experience with Business Intelligence and database administration, and I work closely with Product, Design, Marketing, and Data teams to validate ideas, run experiments, and deliver measurable business results.",
-    "about.p3": "Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing Chrome extensions and AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.",
+    "about.p3": "Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.",
     "skills.stack": "Core stack", "skills.technical": "Technical skills", "skills.soft": "Soft skills", "skills.languages": "Languages",
+    "nav.expertise": "Expertise",
+    "expertise.title": "Key areas of expertise",
+    "expertise.closing1": "Throughout my career, I've combined hands-on engineering with technical leadership to deliver high-impact features, improve development processes, and translate complex technical challenges into measurable business outcomes.",
+    "expertise.closing2": "I'm passionate about building great products, applying AI to solve real-world problems, mentoring engineers, and continuously exploring better ways to design, build, and operate software.",
     "experience.title": "Experience",
     "projects.title": "Selected projects", "projects.more": "See all repositories on GitHub ↗", "projects.view": "View on GitHub ↗",
     "education.title": "Education",
@@ -320,6 +345,7 @@ const content = {
     "cta.body": "Based in Barranquilla, Colombia · Working remotely with teams in the US and LATAM.",
     "cta.button": "Get in touch ↗",
     "footer.scholar": "Publications",
+    "quote.text": "Every idea has the potential to become a production-ready feature.",
     "map.title": "Where I'm based", "map.frameTitle": "Map of Barranquilla, Colombia",
     present: "Present",
     lists: {
@@ -329,20 +355,24 @@ const content = {
     },
   },
   es: {
-    title: "Jesus Estrada — Ingeniero de Software de IA",
+    title: "Jesus Estrada — Ingeniero de Software MSc.",
     "nav.about": "Sobre mí", "nav.experience": "Experiencia", "nav.projects": "Proyectos", "nav.education": "Educación", "nav.contact": "Contacto",
     "theme.toggle": "Cambiar modo oscuro",
-    "hero.eyebrow": "Ingeniero de Software de IA · Full-stack · Líder técnico",
-    "hero.title": "Llevo productos desde la idea inicial hasta soluciones listas para producción.",
-    "hero.lead": "Ingeniero de Software con más de 17 años de experiencia construyendo aplicaciones web con Ruby on Rails, React, Node.js y Python — y ahora construyendo agentes de IA, servidores MCP y skills personalizadas que automatizan procesos reales de negocio.",
+    "hero.eyebrow": "Ingeniero de Software de IA · Full-stack · Líder de equipo",
+    "hero.title": "Jesus Estrada",
+    "hero.lead": "Soy Ingeniero de Software y Líder de Equipo con más de 15 años de experiencia construyendo aplicaciones web escalables y centradas en el usuario, y liderando equipos de ingeniería. Combino experiencia técnica práctica con liderazgo técnico para entregar software confiable, mejorar las prácticas de ingeniería y resolver problemas de negocio complejos.",
     "hero.photoAlt": "Retrato de Jesus Estrada",
     "links.email": "Escríbeme",
     "stats.years": "años construyendo para la web", "stats.degree": "Ing. de Software y Ciencias de la Computación", "stats.repos": "repositorios públicos en GitHub",
     "about.title": "Sobre mí",
     "about.p1": "He contribuido al éxito de las empresas donde he trabajado llevando productos desde conceptos iniciales hasta soluciones escalables y listas para producción. He liderado equipos de ingeniería, definido decisiones de arquitectura, acompañado a otros desarrolladores y entregado funcionalidades con foco en confiabilidad, rendimiento y mantenibilidad.",
     "about.p2": "Como ingeniero full-stack he diseñado sistemas desde cero, construido interfaces y APIs, diseñado bases de datos, establecido suites de pruebas, implementado observabilidad y configurado entornos de trabajo con IA. También tengo experiencia en proyectos de Inteligencia de Negocios y administración de bases de datos, y trabajo de cerca con equipos de Producto, Diseño, Marketing y Datos para validar ideas, ejecutar experimentos y lograr resultados de negocio medibles.",
-    "about.p3": "Hoy uso modelos y herramientas de IA para impulsar el desarrollo guiado por especificaciones: construyo funcionalidades de punta a punta, creo skills personalizadas, desarrollo extensiones de Chrome y agentes de IA, automatizo flujos de trabajo y construyo servidores MCP que exponen datos y funcionalidades a herramientas externas.",
+    "about.p3": "Hoy uso modelos y herramientas de IA para impulsar el desarrollo guiado por especificaciones: construyo funcionalidades de punta a punta, creo skills personalizadas, desarrollo agentes de IA, automatizo flujos de trabajo y construyo servidores MCP que exponen datos y funcionalidades a herramientas externas.",
     "skills.stack": "Stack principal", "skills.technical": "Habilidades técnicas", "skills.soft": "Habilidades blandas", "skills.languages": "Idiomas",
+    "nav.expertise": "Especialidades",
+    "expertise.title": "Áreas clave de especialización",
+    "expertise.closing1": "A lo largo de mi carrera he combinado la ingeniería práctica con el liderazgo técnico para entregar funcionalidades de alto impacto, mejorar los procesos de desarrollo y convertir retos técnicos complejos en resultados de negocio medibles.",
+    "expertise.closing2": "Me apasiona construir grandes productos, aplicar la IA para resolver problemas reales, acompañar a otros ingenieros y explorar continuamente mejores formas de diseñar, construir y operar software.",
     "experience.title": "Experiencia",
     "projects.title": "Proyectos destacados", "projects.more": "Ver todos los repositorios en GitHub ↗", "projects.view": "Ver en GitHub ↗",
     "education.title": "Educación",
@@ -351,6 +381,7 @@ const content = {
     "cta.body": "Desde Barranquilla, Colombia · Trabajo de forma remota con equipos en EE. UU. y Latinoamérica.",
     "cta.button": "Contáctame ↗",
     "footer.scholar": "Publicaciones",
+    "quote.text": "Toda idea tiene el potencial de convertirse en una funcionalidad lista para producción.",
     "map.title": "Dónde estoy", "map.frameTitle": "Mapa de Barranquilla, Colombia",
     present: "Actual",
     lists: {
@@ -364,43 +395,77 @@ const content = {
 const jobs = [
   {
     role: { en: "AI Software Engineer", es: "Ingeniero de Software de IA" },
-    company: "Street Diligence", country: "US",
+    company: "Street Diligence", location: { en: "New York, USA", es: "Nueva York, EE. UU." },
     type: { en: "Contractor · Remote", es: "Contratista · Remoto" },
     dates: { en: "Dec 2025 – Present", es: "dic. 2025 – Actual" },
     stack: ["Python", "Frappe", "MariaDB", "Claude", "Copilot"],
     summary: {
-      en: "Integrations with third-party services, new capabilities on the company's AI MCP infrastructure, better observability across the platform, and custom Claude skills built for reliability and consistency — using AI and software engineering to automate complex business processes and create measurable impact.",
-      es: "Integraciones con servicios de terceros, nuevas capacidades sobre la infraestructura MCP de IA de la empresa, mejor observabilidad en toda la plataforma y skills personalizadas de Claude diseñadas para mayor confiabilidad y consistencia — usando IA e ingeniería de software para automatizar procesos de negocio complejos y generar impacto medible.",
+      en: "I've integrated third-party services, expanded the company's AI capabilities through its MCP infrastructure, improved observability across the platform, and strengthened our AI harness with custom Claude skills — using AI and software engineering to automate complex business processes, reduce operational overhead, and deliver measurable business impact.",
+      es: "He integrado servicios de terceros, ampliado las capacidades de IA de la empresa a través de su infraestructura MCP, mejorado la observabilidad de la plataforma y fortalecido nuestro entorno de IA con skills personalizadas de Claude — usando IA e ingeniería de software para automatizar procesos de negocio complejos, reducir la carga operativa y generar impacto de negocio medible.",
+    },
+    bullets: {
+      en: [
+        "AI-powered document analysis: helped turn a manual legal document review that took up to 48 hours into an automated AI workflow that finishes in about 8–20 seconds — over 99.98% faster.",
+        "AI harness: enhanced the AI harness and Claude workflows with custom skills, improving execution consistency, reliability, and development efficiency.",
+        "MCP infrastructure: built new MCP tools and integrations so AI assistants can work with internal systems and run business operations.",
+        "Workflow automation: automated customer-facing and internal workflows, reducing manual work and speeding up operations.",
+        "Operational reporting: built automated reports that consolidate data from multiple sources to surface errors, trends, and actionable insights.",
+        "Observability: improved visibility into system health, errors, and operational trends for faster troubleshooting and proactive issue detection.",
+        "Infrastructure: contributed to infrastructure maintenance, troubleshooting, and reliability improvements across the platform.",
+      ],
+      es: [
+        "Análisis de documentos con IA: ayudé a convertir una revisión manual de documentos legales que tomaba hasta 48 horas en un flujo automatizado con IA que termina en unos 8–20 segundos — más de 99,98 % más rápido.",
+        "Entorno de IA: mejoré el entorno de IA y los flujos de trabajo con Claude mediante skills personalizadas, aumentando la consistencia, la confiabilidad y la eficiencia del desarrollo.",
+        "Infraestructura MCP: desarrollé nuevas herramientas e integraciones MCP para que los asistentes de IA trabajen con los sistemas internos y ejecuten operaciones de negocio.",
+        "Automatización de flujos: automaticé flujos internos y de cara al cliente, reduciendo el trabajo manual y acelerando la operación.",
+        "Reportes operativos: construí reportes automatizados que consolidan datos de varias fuentes para detectar errores, tendencias e información accionable.",
+        "Observabilidad: mejoré la visibilidad de la salud del sistema, los errores y las tendencias operativas para resolver problemas más rápido y detectarlos de forma proactiva.",
+        "Infraestructura: contribuí al mantenimiento, la resolución de problemas y la mejora de la confiabilidad de la plataforma.",
+      ],
     },
   },
   {
     role: { en: "Senior Software Engineer", es: "Ingeniero de Software Senior" },
-    company: "Handshake", country: "US", url: "https://joinhandshake.com/",
+    company: "Handshake", location: { en: "San Francisco, USA", es: "San Francisco, EE. UU." }, url: "https://joinhandshake.com/",
     type: { en: "Full-time · Remote", es: "Tiempo completo · Remoto" },
     dates: { en: "Nov 2021 – Oct 2025", es: "nov. 2021 – oct. 2025" },
     stack: ["Ruby on Rails", "React", "GraphQL", "Sidekiq", "RSpec", "Postgres", "BigQuery", "Datadog", "Stripe", "GCP"],
     bullets: {
       en: [
-        "Acted as Tech Lead for two years, and covered for the manager: ceremonies, priorities with the PM, and team planning.",
-        "Led revenue-driving experiments in the Self-Service module, integrated with Stripe.",
-        "Introduced the gallery view in Handshake's video product, a significant UX improvement.",
-        "Cut tech debt: migrated features to the modern design system, moved REST endpoints to GraphQL, removed legacy code, and fixed N+1 queries.",
-        "Mentored junior and mid-level engineers; served as SME and Incident Commander during on-call; owned the squad's Datadog dashboards and monitors.",
-        "Partnered with Product, Design, and Analytics on specs, roadmap planning, and experiment analysis.",
+        "Technical leadership: served as Tech Lead for two years for a squad of six engineers, setting technical direction, coordinating priorities, mentoring developers, and driving execution.",
+        "Billing innovation: led the move from monthly to daily subscription pricing for a more flexible billing experience, from technical investigation to production release (Ruby on Rails, React, Stripe).",
+        "Revenue growth: led the technical implementation of revenue-driving experiments in the Self-Service product, integrating with Stripe for subscription and billing improvements.",
+        "Performance: cut a critical job-creation endpoint from about 15 seconds to 5 seconds (67% faster) by optimizing queries and fixing N+1 issues.",
+        "Product innovation: introduced a gallery view in Handshake's video product supporting up to 50 participants, significantly improving the video experience.",
+        "Production reliability: acted as Subject Matter Expert (SME) and Incident Commander (IC) during on-call, coordinating incident response and troubleshooting production issues.",
+        "Observability: built and maintained the squad's Datadog dashboards and monitors for visibility into performance, system health, and emerging issues.",
+        "Technical excellence: reduced tech debt through architectural improvements, selective REST-to-GraphQL migration, adoption of the modern design system, legacy code retirement, and query optimization.",
+        "Engineering standards: promoted coding best practices, improved test coverage, strengthened code reviews, and improved technical documentation and knowledge sharing.",
+        "Team development: mentored junior and mid-level engineers through coaching, feedback, pair programming, and code reviews, alongside senior and staff engineers.",
+        "Operational leadership: led the team in the manager's absence — ceremonies, sprint planning, priorities with Product, and team execution.",
+        "Cross-functional collaboration: partnered with Product, Design, and Analytics to define requirements, refine specs, surface edge cases and constraints, and turn business goals into scalable solutions.",
+        "Product strategy: contributed to roadmap planning and used feature performance and experiment results to inform product decisions with data.",
       ],
       es: [
-        "Fui Líder Técnico durante dos años y asumí funciones del manager en su ausencia: ceremonias, prioridades con el PM y planeación del equipo.",
-        "Lideré experimentos que generaron ingresos en el módulo Self-Service, integrado con Stripe.",
-        "Introduje la vista de galería en el producto de video de Handshake, una mejora importante de experiencia de usuario.",
-        "Reduje deuda técnica: migré funcionalidades al nuevo sistema de diseño, pasé endpoints REST a GraphQL, retiré código legado y corregí consultas N+1.",
-        "Acompañé a ingenieros junior y semi-senior; fui SME e Incident Commander en guardias; mantuve los dashboards y monitores de Datadog del equipo.",
-        "Trabajé con Producto, Diseño y Analítica en especificaciones, roadmap y análisis de experimentos.",
+        "Liderazgo técnico: fui Líder Técnico durante dos años de un equipo de seis ingenieros, definiendo la dirección técnica, coordinando prioridades, acompañando a desarrolladores e impulsando la ejecución.",
+        "Innovación en facturación: lideré el paso de precios de suscripción mensuales a diarios para una facturación más flexible, desde la investigación técnica hasta producción (Ruby on Rails, React, Stripe).",
+        "Crecimiento de ingresos: lideré la implementación técnica de experimentos que generaron ingresos en el producto Self-Service, integrando Stripe para mejorar suscripciones y facturación.",
+        "Rendimiento: reduje un endpoint crítico de creación de ofertas de empleo de unos 15 a 5 segundos (67 % más rápido) optimizando consultas y corrigiendo problemas N+1.",
+        "Innovación de producto: introduje la vista de galería en el producto de video de Handshake con hasta 50 participantes, mejorando notablemente la experiencia de video.",
+        "Confiabilidad en producción: fui Subject Matter Expert (SME) e Incident Commander (IC) en las guardias, coordinando la respuesta a incidentes y resolviendo problemas en producción.",
+        "Observabilidad: construí y mantuve los dashboards y monitores de Datadog del equipo para tener visibilidad del rendimiento, la salud del sistema y posibles problemas.",
+        "Excelencia técnica: reduje deuda técnica con mejoras de arquitectura, migración selectiva de REST a GraphQL, adopción del nuevo sistema de diseño, retiro de código legado y optimización de consultas.",
+        "Estándares de ingeniería: promoví buenas prácticas de código, mejoré la cobertura de pruebas, fortalecí las revisiones de código y mejoré la documentación técnica y el intercambio de conocimiento.",
+        "Desarrollo del equipo: acompañé a ingenieros junior y semi-senior con coaching, retroalimentación, programación en pareja y revisiones de código, junto a ingenieros senior y staff.",
+        "Liderazgo operativo: lideré el equipo en ausencia del manager — ceremonias, planeación de sprints, prioridades con Producto y ejecución del equipo.",
+        "Colaboración entre equipos: trabajé con Producto, Diseño y Analítica para definir requisitos, refinar especificaciones, identificar casos límite y restricciones, y convertir objetivos de negocio en soluciones escalables.",
+        "Estrategia de producto: aporté a la planeación del roadmap y usé el desempeño de funcionalidades y los resultados de experimentos para tomar decisiones de producto basadas en datos.",
       ],
     },
   },
   {
     role: { en: "Senior Frontend Developer", es: "Desarrollador Frontend Senior" },
-    company: "Zemoga", country: "CO & US", url: "https://www.zemoga.com/",
+    company: "Zemoga", location: "Colombia", url: "https://www.zemoga.com/",
     type: { en: "Full-time · Remote", es: "Tiempo completo · Remoto" },
     dates: { en: "Jun 2020 – Oct 2021", es: "jun. 2020 – oct. 2021" },
     stack: ["React", "Next.js", "GraphQL", "Storybook", "React Testing Library", "TestCafe"],
@@ -421,7 +486,7 @@ const jobs = [
   },
   {
     role: { en: "Web Technical Leader", es: "Líder Técnico Web" },
-    company: "Gases del Caribe", country: "CO", url: "https://gascaribe.com/",
+    company: "Gases del Caribe", location: "Colombia", url: "https://gascaribe.com/",
     type: { en: "Full-time", es: "Tiempo completo" },
     dates: { en: "Jul 2019 – May 2020", es: "jul. 2019 – may. 2020" },
     stack: ["Ruby on Rails", "React", "Sidekiq", "AWS", "Postgres", "SQL Server", "Sentry"],
@@ -438,7 +503,7 @@ const jobs = [
   },
   {
     role: { en: "Assistant Professor · Researcher & Consultant", es: "Profesor Asistente · Investigador y Consultor" },
-    company: "Universidad del Norte", country: "CO", url: "https://www.uninorte.edu.co/",
+    company: "Universidad del Norte", location: "Colombia", url: "https://www.uninorte.edu.co/",
     type: { en: "Full-time", es: "Tiempo completo" },
     dates: { en: "Jul 2016 – Jun 2018", es: "jul. 2016 – jun. 2018" },
     stack: ["React", "Node.js", "Java", "GitHub Actions", "CircleCI", "Postgres"],
@@ -455,7 +520,7 @@ const jobs = [
   },
   {
     role: { en: "Software Engineer", es: "Ingeniero de Software" },
-    company: "Universidad del Norte", country: "CO", url: "https://www.uninorte.edu.co/",
+    company: "Universidad del Norte", location: "Colombia", url: "https://www.uninorte.edu.co/",
     type: { en: "Full-time", es: "Tiempo completo" },
     dates: { en: "Jun 2009 – Jun 2016", es: "jun. 2009 – jun. 2016" },
     stack: ["Node.js", "React", "PHP", "Laravel", "Java", "Oracle BI", "SQL Server MDM"],
@@ -476,7 +541,7 @@ const jobs = [
   },
   {
     role: { en: "Freelance Web Developer", es: "Desarrollador Web Freelance" },
-    company: { en: "CO & US companies", es: "Empresas de CO y EE. UU." }, country: "",
+    company: { en: "Clients in Colombia & USA", es: "Clientes en Colombia y EE. UU." },
     type: { en: "Remote", es: "Remoto" },
     dates: { en: "Jun 2006 – May 2009", es: "jun. 2006 – may. 2009" },
     stack: ["PHP", "Laravel", "MySQL", "Postgres", "Oracle", "WordPress", "Moodle", "Joomla"],
@@ -484,20 +549,6 @@ const jobs = [
 ];
 
 const projects = [
-  {
-    icon: "🎓", name: "AI Course Generator", repo: "ai-course-generator", stack: ["TypeScript", "AI"],
-    desc: {
-      en: "Creators describe a course idea, AI proposes the outline, and every lesson is generated in the background. Students track progress and earn badges.",
-      es: "Los creadores describen una idea de curso, la IA propone el temario y genera cada lección en segundo plano. Los estudiantes siguen su progreso y ganan insignias.",
-    },
-  },
-  {
-    icon: "🤖", name: "AI Interviewer", repo: "ai-interviewer", stack: ["React", "Firebase", "Gemini"],
-    desc: {
-      en: "An interview simulator that asks role-specific questions, adapts to the candidate's answers, and gives feedback at the end.",
-      es: "Un simulador de entrevistas que hace preguntas según el cargo, se adapta a las respuestas del candidato y entrega retroalimentación al final.",
-    },
-  },
   {
     icon: "🧪", name: "Lab Results", repo: "lab-results", stack: ["TypeScript", "AI"],
     desc: {
@@ -513,17 +564,83 @@ const projects = [
     },
   },
   {
-    icon: "✍️", name: "My Grammar AI", repo: "chrome-extension-my-grammar-AI", stack: ["Chrome extension", "Ollama"],
+    icon: "🤖", name: "AI Interviewer", repo: "ai-interviewer", stack: ["React", "Firebase", "Gemini"],
     desc: {
-      en: "A Chrome extension that fixes grammar, tone, and structure using a local Ollama model — everything runs on your machine.",
-      es: "Una extensión de Chrome que corrige gramática, tono y estructura con un modelo local de Ollama — todo corre en tu equipo.",
+      en: "An interview simulator that asks role-specific questions, adapts to the candidate's answers, and gives feedback at the end.",
+      es: "Un simulador de entrevistas que hace preguntas según el cargo, se adapta a las respuestas del candidato y entrega retroalimentación al final.",
     },
   },
   {
-    icon: "✈️", name: "Flight Simulator", repo: "flight-simulator", stack: ["Cesium", "React", "TypeScript"],
+    icon: "🎓", name: "AI Course Generator", repo: "ai-course-generator", stack: ["TypeScript", "AI"],
     desc: {
-      en: "A 3D flight simulator over real-world terrain: fly aircraft or drive a car with multiple camera modes and a mini-map.",
-      es: "Un simulador de vuelo 3D sobre terreno real: vuela aviones o conduce un carro con varias cámaras y un minimapa.",
+      en: "Creators describe a course idea, AI proposes the outline, and every lesson is generated in the background. Students track progress and earn badges.",
+      es: "Los creadores describen una idea de curso, la IA propone el temario y genera cada lección en segundo plano. Los estudiantes siguen su progreso y ganan insignias.",
+    },
+  },
+  {
+    icon: "🐦", name: "Twitter REST API (Legacy)", repo: "api-twitter", stack: ["Node.js", "MongoDB", "JWT"],
+    desc: {
+      en: "A Twitter-style REST API built with Node.js and MongoDB as a teaching project: users, tweets, and authentication.",
+      es: "Una API REST estilo Twitter construida con Node.js y MongoDB como proyecto académico: usuarios, tweets y autenticación.",
+    },
+  },
+  {
+    icon: "🧑‍💻", name: "Claude Agent Pool", repo: "claude-agent-pool", stack: ["TypeScript", "Claude Code"],
+    desc: {
+      en: "A team of Claude agents that prioritizes a task, writes the spec, designs, builds, tests, reviews, and prepares a pull request — with a pixel-art office board and voice chat with the Director.",
+      es: "Un equipo de agentes de Claude que prioriza una tarea, escribe la especificación, diseña, desarrolla, prueba, revisa y prepara un pull request — con un tablero de oficina en pixel art y chat por voz con el Director.",
+    },
+  },
+];
+
+const expertise = [
+  {
+    title: { en: "Technical Leadership & Mentoring", es: "Liderazgo técnico y mentoría" },
+    desc: {
+      en: "Leading engineering teams, mentoring developers, and driving technical excellence.",
+      es: "Liderar equipos de ingeniería, acompañar a desarrolladores e impulsar la excelencia técnica.",
+    },
+  },
+  {
+    title: { en: "AI Engineering & Automation", es: "Ingeniería de IA y automatización" },
+    desc: {
+      en: "Building AI agents, MCP servers, custom AI skills, and workflows that connect AI capabilities with business systems.",
+      es: "Construir agentes de IA, servidores MCP, skills de IA personalizadas y flujos de trabajo que conectan las capacidades de la IA con los sistemas del negocio.",
+    },
+  },
+  {
+    title: { en: "Full-Stack Development & Architecture", es: "Desarrollo full-stack y arquitectura" },
+    desc: {
+      en: "Designing and building scalable web applications, APIs, and service-oriented architectures.",
+      es: "Diseñar y construir aplicaciones web escalables, APIs y arquitecturas orientadas a servicios.",
+    },
+  },
+  {
+    title: { en: "Third-Party Integrations", es: "Integraciones con terceros" },
+    desc: {
+      en: "Connecting platforms and external services to extend product capabilities and automate workflows.",
+      es: "Conectar plataformas y servicios externos para ampliar las capacidades del producto y automatizar flujos de trabajo.",
+    },
+  },
+  {
+    title: { en: "Observability & Performance", es: "Observabilidad y rendimiento" },
+    desc: {
+      en: "Improving application monitoring, troubleshooting, and system reliability through metrics, dashboards, and actionable insights.",
+      es: "Mejorar el monitoreo de aplicaciones, la resolución de problemas y la confiabilidad del sistema con métricas, dashboards e información accionable.",
+    },
+  },
+  {
+    title: { en: "Product & Data Collaboration", es: "Colaboración con Producto y Datos" },
+    desc: {
+      en: "Partnering with Product, Design, and Analytics teams to deliver impactful features and run controlled experiments.",
+      es: "Trabajar con los equipos de Producto, Diseño y Analítica para entregar funcionalidades de impacto y ejecutar experimentos controlados.",
+    },
+  },
+  {
+    title: { en: "Engineering Excellence", es: "Excelencia en ingeniería" },
+    desc: {
+      en: "Reducing technical debt, strengthening automated testing, and improving CI/CD pipelines and deployment reliability.",
+      es: "Reducir la deuda técnica, fortalecer las pruebas automatizadas y mejorar los pipelines de CI/CD y la confiabilidad de los despliegues.",
     },
   },
 ];
@@ -556,19 +673,36 @@ function renderJobs(lang) {
         link.href = job.url; link.target = "_blank"; link.rel = "noopener noreferrer";
         company.append(link);
       } else company.append(name);
-      if (job.country) company.append(" · " + job.country);
+      if (job.location) company.append(" · " + pick(job.location, lang));
       head.append(company, el("div", "meta", pick(job.dates, lang)), el("div", "meta", pick(job.type, lang)));
 
       const body = el("div");
       if (job.summary) body.append(el("p", null, pick(job.summary, lang)));
       if (job.bullets) {
         const list = el("ul");
-        pick(job.bullets, lang).forEach((b) => list.append(el("li", null, b)));
+        pick(job.bullets, lang).forEach((b) => {
+          const item = el("li");
+          // A short "Label: text" prefix is shown in bold.
+          const match = b.match(/^([^:]{2,40}):\s(.*)$/);
+          if (match) item.append(el("strong", null, match[1] + ": "), match[2]);
+          else item.append(b);
+          list.append(item);
+        });
         body.append(list);
       }
       body.append(chips(job.stack, "sm"));
       article.append(head, body);
       return article;
+    })
+  );
+}
+
+function renderExpertise(lang) {
+  document.getElementById("expertise-grid").replaceChildren(
+    ...expertise.map((area) => {
+      const card = el("article", "area");
+      card.append(el("h3", null, pick(area.title, lang)), el("p", null, pick(area.desc, lang)));
+      return card;
     })
   );
 }
@@ -604,6 +738,7 @@ function setLanguage(lang) {
     node.replaceChildren(...dict.lists[node.dataset.list].map((item) => el("span", "chip", item)));
   });
   document.querySelectorAll(".tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.lang === lang)));
+  renderExpertise(lang);
   renderJobs(lang);
   renderProjects(lang);
   try { localStorage.setItem("lang", lang); } catch (e) {}
@@ -622,7 +757,6 @@ function initialLanguage() {
   return (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
 }
 
-// Theme: an explicit choice is saved; with no choice the page follows the OS setting.
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 const currentTheme = () => document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light");
 document.getElementById("theme-toggle").addEventListener("click", () => {
