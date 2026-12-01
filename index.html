@@ -6,6 +6,14 @@
 <meta name="description" content="Jesus Estrada — AI Software Engineer with 15+ years building web solutions" />
 <meta name="color-scheme" content="light dark" />
 <title>Jesus Estrada — Software Engineer MSc.</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H6GT37N8NH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-H6GT37N8NH");
+</script>
 <script>
   (function () {
     try {
@@ -776,11 +784,29 @@ document.querySelector(".tabs").addEventListener("keydown", (event) => {
 document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage(initialLanguage());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-H6GT37N8NH"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  // Send a GA4 event for every link click (event delegation: one listener covers
+  // static links and the ones rendered later for jobs and projects).
+  function linkType(link) {
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("mailto:")) return "email";
+    if (href.startsWith("tel:")) return "phone";
+    if (href.startsWith("#") || link.host === location.host) return "internal";
+    return "external";
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || typeof gtag !== "function") return;
+    const section = link.closest("section, header, footer");
+    gtag("event", "link_click", {
+      link_url: link.href,
+      link_text: (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100),
+      link_type: linkType(link),
+      link_section: section ? section.id || section.classList[0] || section.tagName.toLowerCase() : "page",
+      page_language: document.documentElement.lang,
+    });
+  });
 </script>
 </body>
 </html>
