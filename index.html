@@ -1,137 +1,646 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Building AI-Powered Backends with Node.js, Express, and Gemini</title>
-
-  <!-- SEO Meta -->
-  <meta name="description" content="A practical guide to building scalable AI-powered backends using Node.js, Express, and Gemini. Written by Jesus Estrada." />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Building AI-Powered Backends with Node.js, Express, and Gemini" />
-  <meta property="og:description" content="Learn how to design and build production-ready AI-powered backends with Node.js, Express, and Gemini." />
-  <meta property="og:image" content="cover-image.jpg" />
-  <meta property="og:type" content="book" />
-  <meta property="og:url" content="https://yourusername.github.io/your-repo-name/" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    "name": "Building AI-Powered Backends with Node.js, Express, and Gemini",
-      "author": {
-        "@type": "Person",
-        "name": "Jesus Estrada",
-        "sameAs": [
-          "https://github.com/jestrade",
-          "https://www.linkedin.com/in/jesus-estrada-de-la-hoz/",
-          "https://x.com/jestrade"
-        ]
-      },
-    "description": "A practical guide to building scalable AI-powered backend systems using Node.js, Express, and Gemini.",
-    "image": "https://yourusername.github.io/your-repo-name/cover-image.jpg",
-    "url": "https://www.amazon.com/Building-AI-Powered-Backends-Node-js-Express-ebook/dp/B0GDPBRN99/",
-    "workExample": {
-      "@type": "Book",
-      "bookFormat": "https://schema.org/EBook",
-      "url": "https://www.amazon.com/Building-AI-Powered-Backends-Node-js-Express-ebook/dp/B0GDPBRN99/"
-    }
-  }
-  </script>
-</head>
-
-<body class="bg-gray-50 text-gray-900">
-
-  <!-- Header -->
-  <header class="bg-gray-900 text-white py-12">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h1 class="text-4xl font-bold mb-4">
-        Building AI-Powered Backends with Node.js, Express, and Gemini
-      </h1>
-      <p class="text-lg text-gray-300">
-        By Jesus Estrada
-      </p>
-    </div>
-  </header>
-
-  <!-- Main -->
-  <main class="max-w-4xl mx-auto px-6 py-12">
-
-    <!-- Cover -->
-    <div class="flex justify-center mb-10">
-      <img
-        src="cover-image.jpg"
-        alt="Building AI-Powered Backends with Node.js, Express, and Gemini book cover"
-        class="rounded-lg shadow-lg max-w-xs"
-      />
-    </div>
-
-    <!-- About -->
-    <section class="mb-10">
-      <h2 class="text-2xl font-semibold mb-4">About the Book</h2>
-      <p class="mb-4">
-        This book is a hands-on guide to building modern AI-powered backend systems using Node.js, Express, and Gemini.
-        It focuses on real-world architecture, practical integrations, and production-ready patterns.
-      </p>
-      <p>
-        Whether you are extending existing APIs or designing new services from scratch, you will learn how to
-        combine JavaScript backends with powerful AI capabilities in a clean and scalable way.
-      </p>
-    </section>
-
-    <!-- CTA -->
-    <div class="text-center my-12">
-      <a
-        href="https://www.amazon.com/Building-AI-Powered-Backends-Node-js-Express-ebook/dp/B0GDPBRN99/"
-        target="_blank"
-        class="inline-block bg-gray-900 text-white px-8 py-4 rounded-md text-lg font-semibold hover:bg-gray-800 transition"
-      >
-        Buy on Amazon
-      </a>
-    </div>
-
-    <!-- Learnings -->
-    <section class="mb-10">
-      <h3 class="text-xl font-semibold mb-4">What You Will Learn</h3>
-      <ul class="list-disc list-inside space-y-2">
-        <li>Design scalable Node.js backend architectures</li>
-        <li>Build robust APIs with Express.js</li>
-        <li>Integrate Gemini to power AI-driven features</li>
-        <li>Deploy and maintain AI-enabled backend services</li>
-      </ul>
-    </section>
-
-    <!-- Audience -->
-    <section>
-      <h3 class="text-xl font-semibold mb-4">Who This Book Is For</h3>
-      <p>
-        Backend developers, full-stack engineers, and software professionals who want to add AI capabilities
-        to their Node.js applications using proven patterns and real-world examples.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="text-center text-sm text-gray-500 py-8">
-    © 2026 Jesus Estrada
-  </footer>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-935717527"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Jesus Estrada — AI Software Engineer with 17+ years building web applications with Ruby on Rails, React, Node.js and Python." />
+<meta name="color-scheme" content="light dark" />
+<title>Jesus Estrada — AI Software Engineer</title>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+  (function () {
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  })();
+</script>
+<style>
+:root{
+  --bg:#ffffff;--surface:#f5f7fc;--surface-2:#eef2fb;--ink:#111827;--ink-2:#344154;--muted:#5d687b;
+  --accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:rgba(37,99,235,.10);--line:#e5eaf2;
+  --card:#ffffff;--shadow:0 10px 30px rgba(15,23,42,.07);--hero-grad:linear-gradient(145deg,#eaf1ff,#f8fbff 55%,#dbeafe);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020;--surface:#141a2e;--surface-2:#1a2238;--ink:#e8ecf5;--ink-2:#c3cbdb;--muted:#8d97ab;
+    --accent:#6b9bff;--accent-hover:#8fb3ff;--accent-soft:rgba(107,155,255,.14);--line:#232c44;
+    --card:#111729;--shadow:0 10px 30px rgba(0,0,0,.35);--hero-grad:linear-gradient(145deg,#16213f,#0f1529 55%,#1b2a52);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020;--surface:#141a2e;--surface-2:#1a2238;--ink:#e8ecf5;--ink-2:#c3cbdb;--muted:#8d97ab;
+  --accent:#6b9bff;--accent-hover:#8fb3ff;--accent-soft:rgba(107,155,255,.14);--line:#232c44;
+  --card:#111729;--shadow:0 10px 30px rgba(0,0,0,.35);--hero-grad:linear-gradient(145deg,#16213f,#0f1529 55%,#1b2a52);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,calc(100% - 48px));margin:auto}
 
-  gtag('config', 'AW-935717527');
+/* Header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:750;letter-spacing:-.04em;font-size:1.15rem;white-space:nowrap}
+.nav{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:10px}
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:100px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;cursor:pointer}
+.icon-btn:hover{color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.icon-sun{display:none}
+:root[data-theme="dark"] .icon-sun{display:block}
+:root[data-theme="dark"] .icon-moon{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .icon-sun{display:block}
+  :root:not([data-theme="light"]) .icon-moon{display:none}
+}
+
+/* Hero */
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:650;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.07;letter-spacing:-.05em;margin:14px 0 20px;max-width:640px}
+.hero p.lead{font-size:1.18rem;color:var(--muted);max-width:580px;margin:0 0 26px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:9px 15px;border:1px solid var(--line);border-radius:100px;font-size:.9rem;font-weight:600;background:var(--card)}
+.pill svg{width:16px;height:16px;flex:none}
+.pill.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.primary:hover{background:var(--accent-hover);color:#fff}
+.visual{border-radius:28px;background:var(--hero-grad);padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:18px}
+.visual:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid var(--accent-soft);top:-60px}
+.photo{position:relative;width:min(260px,70%);aspect-ratio:1;border-radius:24px;object-fit:cover;box-shadow:var(--shadow);border:4px solid var(--card)}
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.35rem;letter-spacing:-.03em;color:var(--accent)}
+.stat span{font-size:.76rem;color:var(--muted);line-height:1.3;display:block}
+
+/* Sections */
+.section{padding:44px 0;border-top:1px solid var(--line)}
+.section-title{font-size:1.6rem;letter-spacing:-.04em;margin:0 0 24px}
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px}
+.about-copy p{font-size:1.03rem;color:var(--ink-2);margin:0 0 14px}
+.side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.side .block{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);padding:6px 12px;border-radius:100px;font-size:.84rem;color:var(--ink-2);white-space:nowrap}
+.chip.sm{font-size:.76rem;padding:3px 10px;background:var(--surface-2)}
+
+/* Experience */
+.job{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.role{font-weight:700;line-height:1.35}
+.company{font-size:.95rem;color:var(--ink-2);margin-top:4px}
+.company a{color:var(--accent)}
+.meta{font-size:.86rem;color:var(--muted);margin-top:4px}
+.job ul{margin:0 0 14px;padding-left:18px;color:var(--ink-2)}
+.job li{margin-bottom:6px}
+.job p{margin:0 0 14px;color:var(--ink-2)}
+
+/* Projects */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.project-icon{font-size:1.5rem;margin-bottom:8px}
+.project h3{margin:0 0 8px;font-size:1.06rem;letter-spacing:-.02em}
+.project p{margin:0 0 16px;color:var(--muted);font-size:.93rem;flex:1}
+.project .chips{margin-bottom:16px}
+.project a{color:var(--accent);font-weight:650;font-size:.9rem}
+.more{margin-top:22px;font-weight:650;color:var(--accent);display:inline-block}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.edu{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.edu b{display:block}
+.edu span{color:var(--muted);font-size:.92rem}
+
+/* CTA + footer */
+.cta{margin:20px 0 30px;padding:28px 30px;border-radius:20px;background:var(--hero-grad);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta h3{margin:0 0 4px;font-size:1.2rem}
+.cta p{margin:0;color:var(--muted)}
+.map-wrap{margin:0 0 34px}
+.map{display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+:root[data-theme="dark"] .map{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .map{filter:invert(.9) hue-rotate(180deg) brightness(.95)}}
+@media(max-width:760px){.map{height:260px}}
+footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:.9rem}
+.footer-links{display:flex;gap:18px;color:var(--ink)}
+
+@media(max-width:900px){.nav{display:none}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:40px 0}
+  .about-grid,.edu-grid{grid-template-columns:1fr;gap:24px}
+  .job{grid-template-columns:1fr;gap:10px}
+  .project-grid{grid-template-columns:1fr}
+  .cta{align-items:flex-start;flex-direction:column}
+  footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:430px){.wrap{width:calc(100% - 32px)}.brand{font-size:1rem}.hero h1{font-size:2.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Jesus Estrada</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Language">
+        <button class="tab" role="tab" data-lang="en" aria-selected="true">EN</button>
+        <button class="tab" role="tab" data-lang="es" aria-selected="false">ES</button>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-i18n-attr="aria-label:theme.toggle">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">AI Software Engineer · Full-stack · Tech Lead</div>
+      <h1 data-i18n="hero.title">Taking products from early concepts to production-ready solutions.</h1>
+      <p class="lead" data-i18n="hero.lead">Software Engineer with 17+ years of experience building web applications with Ruby on Rails, React, Node.js, and Python — and now building AI agents, MCP servers, and custom skills that automate real business work.</p>
+      <div class="links">
+        <a class="pill primary" href="mailto:jesuestrada@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="links.email">Email me</span>
+        </a>
+        <a class="pill" href="https://www.linkedin.com/in/jesus-estrada-de-la-hoz/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="pill" href="https://github.com/jestrade/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="pill" href="https://x.com/jestrade/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9 6-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
+          X
+        </a>
+        <a class="pill" href="https://scholar.google.com/citations?user=R0oUDfsAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>
+          Google Scholar
+        </a>
+      </div>
+    </div>
+    <div class="visual">
+      <img class="photo" src="jesus-estrada.jpg" alt="Portrait of Jesus Estrada" data-i18n-attr="alt:hero.photoAlt" width="260" height="260" />
+      <div class="stats">
+        <div class="stat"><b>17+</b><span data-i18n="stats.years">years building for the web</span></div>
+        <div class="stat"><b>M.Sc.</b><span data-i18n="stats.degree">Software Eng. &amp; Computer Science</span></div>
+        <div class="stat"><b>76</b><span data-i18n="stats.repos">public repos on GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title" data-i18n="about.title">About me</h2>
+        <div class="about-copy">
+          <p data-i18n="about.p1">I've contributed to the success of the companies I've worked for by taking products from early concepts to scalable, production-ready solutions. I've led engineering teams, shaped architectural decisions, mentored developers, and delivered features with a focus on reliability, performance, and maintainability.</p>
+          <p data-i18n="about.p2">As a full-stack engineer, I've designed systems from scratch, built user interfaces and APIs, designed databases, established test suites, implemented observability, and configured AI harnesses. I also have experience with Business Intelligence and database administration, and I work closely with Product, Design, Marketing, and Data teams to validate ideas, run experiments, and deliver measurable business results.</p>
+          <p data-i18n="about.p3">Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing Chrome extensions and AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="block">
+          <h3 data-i18n="skills.stack">Core stack</h3>
+          <div class="chips">
+            <span class="chip">Ruby on Rails</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">GraphQL</span><span class="chip">Postgres</span><span class="chip">Claude</span><span class="chip">MCP</span><span class="chip">Datadog</span><span class="chip">GCP</span><span class="chip">AWS</span>
+          </div>
+        </div>
+        <div class="block">
+          <h3 data-i18n="skills.technical">Technical skills</h3>
+          <div class="chips" data-list="technical"></div>
+        </div>
+        <div class="block">
+          <h3 data-i18n="skills.soft">Soft skills</h3>
+          <div class="chips" data-list="soft"></div>
+        </div>
+        <div class="block">
+          <h3 data-i18n="skills.languages">Languages</h3>
+          <div class="chips" data-list="languages"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="section-title" data-i18n="experience.title">Experience</h2>
+    <div id="jobs"></div>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 class="section-title" data-i18n="projects.title">Selected projects</h2>
+    <div class="project-grid" id="project-grid"></div>
+    <a class="more" href="https://github.com/jestrade?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="projects.more">See all repositories on GitHub ↗</a>
+  </section>
+
+  <section class="section" id="education">
+    <h2 class="section-title" data-i18n="education.title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu"><b data-i18n="education.msc">M.Sc. Software Engineering and Computer Science</b><span>Universidad del Norte, Colombia · 2007 – 2009</span></div>
+      <div class="edu"><b data-i18n="education.bsc">B.Sc. Software Engineering</b><span>Universidad del Norte, Colombia · 2001 – 2006</span></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div>
+      <h3 data-i18n="cta.title">Let's build something together.</h3>
+      <p data-i18n="cta.body">Based in Barranquilla, Colombia · Working remotely with teams in the US and LATAM.</p>
+    </div>
+    <div class="links">
+      <a class="pill" href="tel:+573005286985">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        +57 (300) 528-6985
+      </a>
+      <a class="pill primary" href="mailto:jesuestrada@gmail.com" data-i18n="cta.button">Get in touch ↗</a>
+    </div>
+  </section>
+  <section class="map-wrap" aria-labelledby="map-title">
+    <h2 class="section-title" id="map-title" data-i18n="map.title">Where I'm based</h2>
+    <iframe class="map" title="Map of Barranquilla, Colombia" data-i18n-attr="title:map.frameTitle"
+      src="https://www.google.com/maps?q=Barranquilla,+Atl%C3%A1ntico,+Colombia&amp;z=12&amp;output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/jesus-estrada-de-la-hoz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/jestrade/" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://x.com/jestrade/" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://scholar.google.com/citations?user=R0oUDfsAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" data-i18n="footer.scholar">Publications</a>
+  </div>
+  <div>© <span id="year">2026</span> Jesus Estrada · Barranquilla, Colombia</div>
+</footer>
+</div>
+
+<script>
+/*
+ * All user-facing copy lives in this one object, keyed by language.
+ * Static text uses data-i18n="key"; lists (jobs, projects, skills) are rendered from arrays.
+ */
+const content = {
+  en: {
+    title: "Jesus Estrada — AI Software Engineer",
+    "nav.about": "About", "nav.experience": "Experience", "nav.projects": "Projects", "nav.education": "Education", "nav.contact": "Contact",
+    "theme.toggle": "Toggle dark mode",
+    "hero.eyebrow": "AI Software Engineer · Full-stack · Tech Lead",
+    "hero.title": "Taking products from early concepts to production-ready solutions.",
+    "hero.lead": "Software Engineer with 17+ years of experience building web applications with Ruby on Rails, React, Node.js, and Python — and now building AI agents, MCP servers, and custom skills that automate real business work.",
+    "hero.photoAlt": "Portrait of Jesus Estrada",
+    "links.email": "Email me",
+    "stats.years": "years building for the web", "stats.degree": "Software Eng. & Computer Science", "stats.repos": "public repos on GitHub",
+    "about.title": "About me",
+    "about.p1": "I've contributed to the success of the companies I've worked for by taking products from early concepts to scalable, production-ready solutions. I've led engineering teams, shaped architectural decisions, mentored developers, and delivered features with a focus on reliability, performance, and maintainability.",
+    "about.p2": "As a full-stack engineer, I've designed systems from scratch, built user interfaces and APIs, designed databases, established test suites, implemented observability, and configured AI harnesses. I also have experience with Business Intelligence and database administration, and I work closely with Product, Design, Marketing, and Data teams to validate ideas, run experiments, and deliver measurable business results.",
+    "about.p3": "Lately I use AI models and tools to drive spec-driven development: building features end-to-end, creating custom skills, developing Chrome extensions and AI agents, automating workflows, and building MCP servers that expose data and functionality to external tools.",
+    "skills.stack": "Core stack", "skills.technical": "Technical skills", "skills.soft": "Soft skills", "skills.languages": "Languages",
+    "experience.title": "Experience",
+    "projects.title": "Selected projects", "projects.more": "See all repositories on GitHub ↗", "projects.view": "View on GitHub ↗",
+    "education.title": "Education",
+    "education.msc": "M.Sc. Software Engineering and Computer Science", "education.bsc": "B.Sc. Software Engineering",
+    "cta.title": "Let's build something together.",
+    "cta.body": "Based in Barranquilla, Colombia · Working remotely with teams in the US and LATAM.",
+    "cta.button": "Get in touch ↗",
+    "footer.scholar": "Publications",
+    "map.title": "Where I'm based", "map.frameTitle": "Map of Barranquilla, Colombia",
+    present: "Present",
+    lists: {
+      technical: ["Web development", "Database management", "DevOps", "SRE", "Project management", "AI"],
+      soft: ["Leadership", "Mentoring", "Teamwork", "Communication", "Planning", "Negotiation"],
+      languages: ["Spanish (native)", "English (C1)"],
+    },
+  },
+  es: {
+    title: "Jesus Estrada — Ingeniero de Software de IA",
+    "nav.about": "Sobre mí", "nav.experience": "Experiencia", "nav.projects": "Proyectos", "nav.education": "Educación", "nav.contact": "Contacto",
+    "theme.toggle": "Cambiar modo oscuro",
+    "hero.eyebrow": "Ingeniero de Software de IA · Full-stack · Líder técnico",
+    "hero.title": "Llevo productos desde la idea inicial hasta soluciones listas para producción.",
+    "hero.lead": "Ingeniero de Software con más de 17 años de experiencia construyendo aplicaciones web con Ruby on Rails, React, Node.js y Python — y ahora construyendo agentes de IA, servidores MCP y skills personalizadas que automatizan procesos reales de negocio.",
+    "hero.photoAlt": "Retrato de Jesus Estrada",
+    "links.email": "Escríbeme",
+    "stats.years": "años construyendo para la web", "stats.degree": "Ing. de Software y Ciencias de la Computación", "stats.repos": "repositorios públicos en GitHub",
+    "about.title": "Sobre mí",
+    "about.p1": "He contribuido al éxito de las empresas donde he trabajado llevando productos desde conceptos iniciales hasta soluciones escalables y listas para producción. He liderado equipos de ingeniería, definido decisiones de arquitectura, acompañado a otros desarrolladores y entregado funcionalidades con foco en confiabilidad, rendimiento y mantenibilidad.",
+    "about.p2": "Como ingeniero full-stack he diseñado sistemas desde cero, construido interfaces y APIs, diseñado bases de datos, establecido suites de pruebas, implementado observabilidad y configurado entornos de trabajo con IA. También tengo experiencia en proyectos de Inteligencia de Negocios y administración de bases de datos, y trabajo de cerca con equipos de Producto, Diseño, Marketing y Datos para validar ideas, ejecutar experimentos y lograr resultados de negocio medibles.",
+    "about.p3": "Hoy uso modelos y herramientas de IA para impulsar el desarrollo guiado por especificaciones: construyo funcionalidades de punta a punta, creo skills personalizadas, desarrollo extensiones de Chrome y agentes de IA, automatizo flujos de trabajo y construyo servidores MCP que exponen datos y funcionalidades a herramientas externas.",
+    "skills.stack": "Stack principal", "skills.technical": "Habilidades técnicas", "skills.soft": "Habilidades blandas", "skills.languages": "Idiomas",
+    "experience.title": "Experiencia",
+    "projects.title": "Proyectos destacados", "projects.more": "Ver todos los repositorios en GitHub ↗", "projects.view": "Ver en GitHub ↗",
+    "education.title": "Educación",
+    "education.msc": "M.Sc. en Ingeniería de Software y Ciencias de la Computación", "education.bsc": "B.Sc. en Ingeniería de Sistemas",
+    "cta.title": "Construyamos algo juntos.",
+    "cta.body": "Desde Barranquilla, Colombia · Trabajo de forma remota con equipos en EE. UU. y Latinoamérica.",
+    "cta.button": "Contáctame ↗",
+    "footer.scholar": "Publicaciones",
+    "map.title": "Dónde estoy", "map.frameTitle": "Mapa de Barranquilla, Colombia",
+    present: "Actual",
+    lists: {
+      technical: ["Desarrollo web", "Gestión de bases de datos", "DevOps", "SRE", "Gestión de proyectos", "IA"],
+      soft: ["Liderazgo", "Mentoría", "Trabajo en equipo", "Comunicación", "Planeación", "Negociación"],
+      languages: ["Español (nativo)", "Inglés (C1)"],
+    },
+  },
+};
+
+const jobs = [
+  {
+    role: { en: "AI Software Engineer", es: "Ingeniero de Software de IA" },
+    company: "Street Diligence", country: "US",
+    type: { en: "Contractor · Remote", es: "Contratista · Remoto" },
+    dates: { en: "Dec 2025 – Present", es: "dic. 2025 – Actual" },
+    stack: ["Python", "Frappe", "MariaDB", "Claude", "Copilot"],
+    summary: {
+      en: "Integrations with third-party services, new capabilities on the company's AI MCP infrastructure, better observability across the platform, and custom Claude skills built for reliability and consistency — using AI and software engineering to automate complex business processes and create measurable impact.",
+      es: "Integraciones con servicios de terceros, nuevas capacidades sobre la infraestructura MCP de IA de la empresa, mejor observabilidad en toda la plataforma y skills personalizadas de Claude diseñadas para mayor confiabilidad y consistencia — usando IA e ingeniería de software para automatizar procesos de negocio complejos y generar impacto medible.",
+    },
+  },
+  {
+    role: { en: "Senior Software Engineer", es: "Ingeniero de Software Senior" },
+    company: "Handshake", country: "US", url: "https://joinhandshake.com/",
+    type: { en: "Full-time · Remote", es: "Tiempo completo · Remoto" },
+    dates: { en: "Nov 2021 – Oct 2025", es: "nov. 2021 – oct. 2025" },
+    stack: ["Ruby on Rails", "React", "GraphQL", "Sidekiq", "RSpec", "Postgres", "BigQuery", "Datadog", "Stripe", "GCP"],
+    bullets: {
+      en: [
+        "Acted as Tech Lead for two years, and covered for the manager: ceremonies, priorities with the PM, and team planning.",
+        "Led revenue-driving experiments in the Self-Service module, integrated with Stripe.",
+        "Introduced the gallery view in Handshake's video product, a significant UX improvement.",
+        "Cut tech debt: migrated features to the modern design system, moved REST endpoints to GraphQL, removed legacy code, and fixed N+1 queries.",
+        "Mentored junior and mid-level engineers; served as SME and Incident Commander during on-call; owned the squad's Datadog dashboards and monitors.",
+        "Partnered with Product, Design, and Analytics on specs, roadmap planning, and experiment analysis.",
+      ],
+      es: [
+        "Fui Líder Técnico durante dos años y asumí funciones del manager en su ausencia: ceremonias, prioridades con el PM y planeación del equipo.",
+        "Lideré experimentos que generaron ingresos en el módulo Self-Service, integrado con Stripe.",
+        "Introduje la vista de galería en el producto de video de Handshake, una mejora importante de experiencia de usuario.",
+        "Reduje deuda técnica: migré funcionalidades al nuevo sistema de diseño, pasé endpoints REST a GraphQL, retiré código legado y corregí consultas N+1.",
+        "Acompañé a ingenieros junior y semi-senior; fui SME e Incident Commander en guardias; mantuve los dashboards y monitores de Datadog del equipo.",
+        "Trabajé con Producto, Diseño y Analítica en especificaciones, roadmap y análisis de experimentos.",
+      ],
+    },
+  },
+  {
+    role: { en: "Senior Frontend Developer", es: "Desarrollador Frontend Senior" },
+    company: "Zemoga", country: "CO & US", url: "https://www.zemoga.com/",
+    type: { en: "Full-time · Remote", es: "Tiempo completo · Remoto" },
+    dates: { en: "Jun 2020 – Oct 2021", es: "jun. 2020 – oct. 2021" },
+    stack: ["React", "Next.js", "GraphQL", "Storybook", "React Testing Library", "TestCafe"],
+    bullets: {
+      en: [
+        "Casper: built design-system components as a shared library and contributed to user engagement strategies (React, Next.js SSR, Storybook).",
+        "Walmart: implemented the cart during the walmart.com e-commerce revamp (React, Next.js SSR, GraphQL).",
+        "Organized JS Shouts, an online community event, to boost Zemoga's visibility during the pandemic.",
+        "Both Casper and Walmart scaled the engagement with more Zemoga engineers based on the quality of the work delivered.",
+      ],
+      es: [
+        "Casper: construí componentes del sistema de diseño como librería compartida y aporté a estrategias de engagement (React, Next.js SSR, Storybook).",
+        "Walmart: implementé el carrito de compras durante la renovación del e-commerce de walmart.com (React, Next.js SSR, GraphQL).",
+        "Organicé JS Shouts, un evento comunitario en línea para dar visibilidad a Zemoga durante la pandemia.",
+        "Casper y Walmart ampliaron el equipo con más ingenieros de Zemoga gracias a la calidad del trabajo entregado.",
+      ],
+    },
+  },
+  {
+    role: { en: "Web Technical Leader", es: "Líder Técnico Web" },
+    company: "Gases del Caribe", country: "CO", url: "https://gascaribe.com/",
+    type: { en: "Full-time", es: "Tiempo completo" },
+    dates: { en: "Jul 2019 – May 2020", es: "jul. 2019 – may. 2020" },
+    stack: ["Ruby on Rails", "React", "Sidekiq", "AWS", "Postgres", "SQL Server", "Sentry"],
+    bullets: {
+      en: [
+        "Directly Responsible Individual and developer for financial projects; led the implementation of the new financial system and its UX.",
+        "Implemented a pilot for biometric authentication and third-party document verification for loan applicants.",
+      ],
+      es: [
+        "Responsable directo y desarrollador de los proyectos financieros; lideré la implementación del nuevo sistema financiero y su UX.",
+        "Implementé un piloto de autenticación biométrica y verificación de documentos con terceros para solicitantes de crédito.",
+      ],
+    },
+  },
+  {
+    role: { en: "Assistant Professor · Researcher & Consultant", es: "Profesor Asistente · Investigador y Consultor" },
+    company: "Universidad del Norte", country: "CO", url: "https://www.uninorte.edu.co/",
+    type: { en: "Full-time", es: "Tiempo completo" },
+    dates: { en: "Jul 2016 – Jun 2018", es: "jul. 2016 – jun. 2018" },
+    stack: ["React", "Node.js", "Java", "GitHub Actions", "CircleCI", "Postgres"],
+    bullets: {
+      en: [
+        "Taught algorithms, software design, OOP, DevOps and observability, web development, and data structures.",
+        "Planned and led multiple software engineering projects as a consultant, and published research.",
+      ],
+      es: [
+        "Enseñé algoritmos, diseño de software, POO, DevOps y observabilidad, desarrollo web y estructuras de datos.",
+        "Planeé y lideré varios proyectos de ingeniería de software como consultor, y publiqué investigaciones.",
+      ],
+    },
+  },
+  {
+    role: { en: "Software Engineer", es: "Ingeniero de Software" },
+    company: "Universidad del Norte", country: "CO", url: "https://www.uninorte.edu.co/",
+    type: { en: "Full-time", es: "Tiempo completo" },
+    dates: { en: "Jun 2009 – Jun 2016", es: "jun. 2009 – jun. 2016" },
+    stack: ["Node.js", "React", "PHP", "Laravel", "Java", "Oracle BI", "SQL Server MDM"],
+    bullets: {
+      en: [
+        "Led the university website and launched its very first mobile site.",
+        "Maintained the Oracle BI platform and helped implement a Microsoft SQL MDM data-governance framework.",
+        "Built a biometric student identification system in Java that secured food aid delivery and reduced fraud.",
+        "Engineered internal web apps that automated manual workflows, recognized by C-level executives.",
+      ],
+      es: [
+        "Lideré el sitio web de la universidad y lancé su primer sitio móvil.",
+        "Mantuve la plataforma Oracle BI y contribuí a implementar un marco de gobierno de datos con Microsoft SQL MDM.",
+        "Construí en Java un sistema de identificación biométrica de estudiantes que aseguró la entrega de ayudas alimentarias y redujo el fraude.",
+        "Desarrollé aplicaciones web internas que automatizaron flujos manuales, con reconocimiento de la alta dirección.",
+      ],
+    },
+  },
+  {
+    role: { en: "Freelance Web Developer", es: "Desarrollador Web Freelance" },
+    company: { en: "CO & US companies", es: "Empresas de CO y EE. UU." }, country: "",
+    type: { en: "Remote", es: "Remoto" },
+    dates: { en: "Jun 2006 – May 2009", es: "jun. 2006 – may. 2009" },
+    stack: ["PHP", "Laravel", "MySQL", "Postgres", "Oracle", "WordPress", "Moodle", "Joomla"],
+  },
+];
+
+const projects = [
+  {
+    icon: "🎓", name: "AI Course Generator", repo: "ai-course-generator", stack: ["TypeScript", "AI"],
+    desc: {
+      en: "Creators describe a course idea, AI proposes the outline, and every lesson is generated in the background. Students track progress and earn badges.",
+      es: "Los creadores describen una idea de curso, la IA propone el temario y genera cada lección en segundo plano. Los estudiantes siguen su progreso y ganan insignias.",
+    },
+  },
+  {
+    icon: "🤖", name: "AI Interviewer", repo: "ai-interviewer", stack: ["React", "Firebase", "Gemini"],
+    desc: {
+      en: "An interview simulator that asks role-specific questions, adapts to the candidate's answers, and gives feedback at the end.",
+      es: "Un simulador de entrevistas que hace preguntas según el cargo, se adapta a las respuestas del candidato y entrega retroalimentación al final.",
+    },
+  },
+  {
+    icon: "🧪", name: "Lab Results", repo: "lab-results", stack: ["TypeScript", "AI"],
+    desc: {
+      en: "Upload lab report PDFs; every value is extracted, classified against its reference range, tracked over time, and explained in plain language.",
+      es: "Sube reportes de laboratorio en PDF; cada valor se extrae, se clasifica según su rango de referencia, se sigue en el tiempo y se explica en lenguaje sencillo.",
+    },
+  },
+  {
+    icon: "🏡", name: "Smart Home Dashboard", repo: "smart-home-dashboard", stack: ["React", "Vite", "Firebase"],
+    desc: {
+      en: "One dashboard for Tuya / Smart Life devices, connected cars (Volvo, Tesla, BYD and more), Google Nest, and Home Assistant.",
+      es: "Un solo panel para dispositivos Tuya / Smart Life, carros conectados (Volvo, Tesla, BYD y más), Google Nest y Home Assistant.",
+    },
+  },
+  {
+    icon: "✍️", name: "My Grammar AI", repo: "chrome-extension-my-grammar-AI", stack: ["Chrome extension", "Ollama"],
+    desc: {
+      en: "A Chrome extension that fixes grammar, tone, and structure using a local Ollama model — everything runs on your machine.",
+      es: "Una extensión de Chrome que corrige gramática, tono y estructura con un modelo local de Ollama — todo corre en tu equipo.",
+    },
+  },
+  {
+    icon: "✈️", name: "Flight Simulator", repo: "flight-simulator", stack: ["Cesium", "React", "TypeScript"],
+    desc: {
+      en: "A 3D flight simulator over real-world terrain: fly aircraft or drive a car with multiple camera modes and a mini-map.",
+      es: "Un simulador de vuelo 3D sobre terreno real: vuela aviones o conduce un carro con varias cámaras y un minimapa.",
+    },
+  },
+];
+
+const LANGS = ["en", "es"];
+const pick = (value, lang) => (value && typeof value === "object" && !Array.isArray(value) ? value[lang] : value);
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+};
+const chips = (items, size) => {
+  const wrap = el("div", "chips");
+  items.forEach((item) => wrap.append(el("span", size ? "chip " + size : "chip", item)));
+  return wrap;
+};
+
+function renderJobs(lang) {
+  const root = document.getElementById("jobs");
+  root.replaceChildren(
+    ...jobs.map((job) => {
+      const article = el("article", "job");
+      const head = el("div");
+      head.append(el("div", "role", pick(job.role, lang)));
+      const company = el("div", "company");
+      const name = pick(job.company, lang);
+      if (job.url) {
+        const link = el("a", null, name);
+        link.href = job.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        company.append(link);
+      } else company.append(name);
+      if (job.country) company.append(" · " + job.country);
+      head.append(company, el("div", "meta", pick(job.dates, lang)), el("div", "meta", pick(job.type, lang)));
+
+      const body = el("div");
+      if (job.summary) body.append(el("p", null, pick(job.summary, lang)));
+      if (job.bullets) {
+        const list = el("ul");
+        pick(job.bullets, lang).forEach((b) => list.append(el("li", null, b)));
+        body.append(list);
+      }
+      body.append(chips(job.stack, "sm"));
+      article.append(head, body);
+      return article;
+    })
+  );
+}
+
+function renderProjects(lang) {
+  const root = document.getElementById("project-grid");
+  root.replaceChildren(
+    ...projects.map((p) => {
+      const card = el("article", "project");
+      const link = el("a", null, content[lang]["projects.view"]);
+      link.href = "https://github.com/jestrade/" + p.repo;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      card.append(el("div", "project-icon", p.icon), el("h3", null, p.name), el("p", null, pick(p.desc, lang)), chips(p.stack, "sm"), link);
+      return card;
+    })
+  );
+}
+
+function setLanguage(lang) {
+  if (!LANGS.includes(lang)) lang = "en";
+  const dict = content[lang];
+  document.documentElement.lang = lang;
+  document.title = dict.title;
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const value = dict[node.dataset.i18n];
+    if (value != null) node.textContent = value;
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
+    const [attr, key] = node.dataset.i18nAttr.split(":");
+    if (dict[key] != null) node.setAttribute(attr, dict[key]);
+  });
+  document.querySelectorAll("[data-list]").forEach((node) => {
+    node.replaceChildren(...dict.lists[node.dataset.list].map((item) => el("span", "chip", item)));
+  });
+  document.querySelectorAll(".tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.lang === lang)));
+  renderJobs(lang);
+  renderProjects(lang);
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+}
+
+function initialLanguage() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(fromUrl)) return fromUrl;
+  try {
+    const saved = localStorage.getItem("lang");
+    if (LANGS.includes(saved)) return saved;
+  } catch (e) {}
+  return (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
+}
+
+// Theme: an explicit choice is saved; with no choice the page follows the OS setting.
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const currentTheme = () => document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light");
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => setLanguage(tab.dataset.lang)));
+document.querySelector(".tabs").addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const next = document.documentElement.lang === "en" ? "es" : "en";
+  setLanguage(next);
+  document.querySelector('.tab[data-lang="' + next + '"]').focus();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+setLanguage(initialLanguage());
 </script>
 </body>
 </html>
