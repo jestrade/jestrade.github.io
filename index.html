@@ -46,6 +46,8 @@ html{scroll-behavior:smooth;scroll-padding-top:50px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;transition:background .2s,color .2s}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--accent)}
+a[href^="http"]{transition:opacity .2s}
+a[href^="http"]:hover{opacity:.65}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1100px,calc(100% - 48px));margin:auto}
 
@@ -109,6 +111,18 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .job li{margin-bottom:6px}
 .job p{margin:0 0 14px;color:var(--ink-2)}
 
+/* Experience timeline: fixed just right of the .wrap container, shown only while #experience is on screen */
+.timeline{position:fixed;top:50%;left:calc(50% + 550px + 28px);z-index:5;transform:translate(8px,-50%);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.timeline.is-visible{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.timeline ol{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.timeline ol:before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.timeline a{display:flex;align-items:center;gap:12px;font-family:Georgia,"Times New Roman",serif;font-size:.9rem;line-height:1;color:var(--muted);transition:font-size .2s,color .2s}
+.timeline a:before{content:"";position:relative;width:9px;height:9px;flex:none;border-radius:50%;background:var(--bg);border:1px solid var(--muted);transition:background .2s,border-color .2s}
+.timeline a:hover{color:var(--ink)}
+.timeline a[aria-current="true"]{font-size:1.45rem;color:var(--accent)}
+.timeline a[aria-current="true"]:before{background:var(--accent);border-color:var(--accent)}
+@media(max-width:1260px){.timeline{display:none}}
+
 /* Places: the mesh stretches to fill the box; cities are placed in % so they stay aligned */
 .map{position:relative;height:clamp(400px,47vw,520px)}
 .map-mesh{display:block;width:100%;height:100%;fill:#808080;stroke:#808080;stroke-width:1;stroke-linejoin:round;
@@ -159,6 +173,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .edu{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
 .edu b{display:block}
 .edu span{color:var(--muted);font-size:.92rem}
+.edu a{color:var(--accent)}
 
 /* CTA + footer */
 .cta{margin:20px 0 30px;padding:28px 30px;border-radius:20px;background:var(--hero-grad);display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -191,11 +206,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   <div class="wrap bar">
     <a class="brand" href="#top">@jestrade</a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
       <a href="#education" data-i18n="nav.education">Education</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -299,6 +311,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   <section class="section" id="experience">
     <h2 class="section-title" data-i18n="experience.title">Experience</h2>
     <div id="jobs"></div>
+    <nav class="timeline" id="timeline" aria-label="Experience timeline"><ol></ol></nav>
   </section>
 
   <section class="section" id="projects">
@@ -341,8 +354,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   <section class="section" id="education">
     <h2 class="section-title" data-i18n="education.title">Education</h2>
     <div class="edu-grid">
-      <div class="edu"><b data-i18n="education.msc">M.Sc. Software Engineering and Computer Science</b><span>Universidad del Norte, Colombia · 2007 – 2009</span></div>
-      <div class="edu"><b data-i18n="education.bsc">B.Sc. Software Engineering</b><span>Universidad del Norte, Colombia · 2001 – 2006</span></div>
+      <div class="edu"><b data-i18n="education.msc">M.Sc. Software Engineering and Computer Science</b><span><a href="https://uninorte.edu.co/" target="_blank" rel="noopener noreferrer">Universidad del Norte</a>, Colombia · 2007 – 2009</span></div>
+      <div class="edu"><b data-i18n="education.bsc">B.Sc. Software Engineering</b><span><a href="https://uninorte.edu.co/" target="_blank" rel="noopener noreferrer">Universidad del Norte</a>, Colombia · 2001 – 2006</span></div>
     </div>
   </section>
 
@@ -463,7 +476,7 @@ const content = {
 const jobs = [
   {
     role: { en: "AI Software Engineer", es: "Ingeniero de Software de IA" },
-    company: "Street Diligence", location: { en: "New York, USA", es: "Nueva York, EE. UU." },
+    company: "Street Diligence", location: { en: "New York, USA", es: "Nueva York, EE. UU." }, url: "https://streetdiligence.com/",
     type: { en: "Contractor · Remote", es: "Contratista · Remoto" },
     dates: { en: "Dec 2025 – Present", es: "dic. 2025 – Actual" },
     stack: ["Python", "Frappe", "MariaDB", "Claude", "Copilot"],
@@ -727,11 +740,15 @@ const chips = (items, size) => {
   return wrap;
 };
 
+// Start year of a job, read from its English date range ("Nov 2021 – Oct 2025" → "2021").
+const startYear = (job) => job.dates.en.match(/\d{4}/)[0];
+
 function renderJobs(lang) {
   const root = document.getElementById("jobs");
   root.replaceChildren(
-    ...jobs.map((job) => {
+    ...jobs.map((job, index) => {
       const article = el("article", "job");
+      article.id = "job-" + index;
       const head = el("div");
       head.append(el("div", "role", pick(job.role, lang)));
       const company = el("div", "company");
@@ -763,7 +780,58 @@ function renderJobs(lang) {
       return article;
     })
   );
+  renderTimeline();
 }
+
+// The timeline opens with the present year, linked to the section heading, then one entry per job.
+function renderTimeline() {
+  const entries = [
+    { year: String(new Date().getFullYear()), href: "#experience" },
+    ...jobs.map((job, index) => ({ year: startYear(job), href: "#job-" + index })),
+  ];
+  document.querySelector("#timeline ol").replaceChildren(
+    ...entries.map(({ year, href }) => {
+      const item = el("li");
+      const link = el("a", null, year);
+      link.href = href;
+      item.append(link);
+      return item;
+    })
+  );
+  updateTimeline();
+}
+
+// Shows the timeline while the Experience section fills most of the viewport,
+// and marks the year of the last job whose top has passed the reading line under the header
+// (the present year while the section heading is still at the top).
+function updateTimeline() {
+  const timeline = document.getElementById("timeline");
+  const section = document.getElementById("experience");
+  const box = section.getBoundingClientRect();
+  timeline.classList.toggle("is-visible", box.top < window.innerHeight / 2 && box.bottom > window.innerHeight / 4);
+
+  const articles = [...document.querySelectorAll("#jobs .job")];
+  const readLine = 140;
+  // Entry 0 is the present year; entry i + 1 is job i.
+  let current = 0;
+  if (box.top < 40) {
+    current = 1;
+    articles.forEach((article, index) => {
+      if (article.getBoundingClientRect().top <= readLine) current = index + 1;
+    });
+  }
+  timeline.querySelectorAll("a").forEach((link, index) => {
+    link.setAttribute("aria-current", index === current ? "true" : "false");
+  });
+}
+
+let timelineFrame = 0;
+const scheduleTimelineUpdate = () => {
+  if (timelineFrame) return;
+  timelineFrame = requestAnimationFrame(() => { timelineFrame = 0; updateTimeline(); });
+};
+window.addEventListener("scroll", scheduleTimelineUpdate, { passive: true });
+window.addEventListener("resize", scheduleTimelineUpdate);
 
 function renderExpertise(lang) {
   document.getElementById("expertise-grid").replaceChildren(
