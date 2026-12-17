@@ -120,13 +120,21 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 
 /* Projects */
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.project{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.project{position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
 .project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .project-icon{font-size:1.5rem;margin-bottom:8px}
 .project h3{margin:0 0 8px;font-size:1.06rem;letter-spacing:-.02em}
 .project p{margin:0 0 16px;color:var(--muted);font-size:.93rem;flex:1}
 .project .chips{margin-bottom:16px}
 .project a{color:var(--accent);font-weight:650;font-size:.9rem}
+.project-shot{display:none}
+@media(hover:hover){
+  .project-shot{display:block;position:absolute;left:-8px;right:-8px;bottom:calc(100% + 10px);margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:5}
+  .project-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .project:hover,.project:focus-within{z-index:5}
+  .project:hover .project-shot,.project:focus-within .project-shot{opacity:1;transform:none}
+}
+@media(hover:hover) and (prefers-reduced-motion:reduce){.project-shot{transition:none}}
 .more{margin-top:22px;font-weight:650;color:var(--accent);display:inline-block}
 
 /* Architecture: one diagram per theme; the hidden one is lazy, so it is not downloaded */
@@ -391,7 +399,7 @@ const content = {
     "expertise.closing2": "I'm passionate about building great products, applying AI to solve real-world problems, mentoring engineers, and continuously exploring better ways to design, build, and operate software.",
     "experience.title": "Experience",
     "places.title": "Work delivered to", "places.newYork": "New York",
-    "projects.title": "Selected projects", "projects.more": "See all repositories on GitHub ↗", "projects.view": "View on GitHub ↗",
+    "projects.title": "Selected projects", "projects.more": "See all repositories on GitHub ↗", "projects.view": "View on GitHub ↗", "projects.shot": "Screenshot of",
     "nav.architecture": "Architecture",
     "architecture.title": "Base architecture for new apps", "architecture.open": "Open full-size diagram ↗",
     "architecture.intro": "This is how I think about the minimum requirements for a new app. The diagram goes layer by layer, from clients and entry points through security, core services, the AI harness and data, to the cross-cutting services and operations that support them. Parts marked [optional] are added only when the app needs them.",
@@ -431,7 +439,7 @@ const content = {
     "expertise.closing2": "Me apasiona construir grandes productos, aplicar la IA para resolver problemas reales, acompañar a otros ingenieros y explorar continuamente mejores formas de diseñar, construir y operar software.",
     "experience.title": "Experiencia",
     "places.title": "Trabajado entregado a", "places.newYork": "Nueva York",
-    "projects.title": "Proyectos destacados", "projects.more": "Ver todos los repositorios en GitHub ↗", "projects.view": "Ver en GitHub ↗",
+    "projects.title": "Proyectos destacados", "projects.more": "Ver todos los repositorios en GitHub ↗", "projects.view": "Ver en GitHub ↗", "projects.shot": "Captura de pantalla de",
     "nav.architecture": "Arquitectura",
     "architecture.title": "Arquitectura base para nuevas aplicaciones", "architecture.open": "Abrir diagrama en tamaño completo ↗",
     "architecture.intro": "Así concibo los requisitos mínimos de una nueva aplicación. El diagrama va capa por capa: desde los clientes y puntos de entrada, pasando por la seguridad, los servicios centrales, el arnés de IA y los datos, hasta los servicios transversales y la operación que los soportan. Las partes marcadas como [optional] se agregan solo cuando la aplicación las necesita.",
@@ -610,28 +618,28 @@ const jobs = [
 
 const projects = [
   {
-    icon: "🧪", name: "Lab Results", repo: "lab-results", stack: ["TypeScript", "AI"],
+    icon: "🧪", name: "Lab Results", repo: "lab-results", shot: "assets/projects/lab-results.webp", stack: ["TypeScript", "AI"],
     desc: {
       en: "Upload lab report PDFs; every value is extracted, classified against its reference range, tracked over time, and explained in plain language.",
       es: "Sube reportes de laboratorio en PDF; cada valor se extrae, se clasifica según su rango de referencia, se sigue en el tiempo y se explica en lenguaje sencillo.",
     },
   },
   {
-    icon: "🏡", name: "Smart Home Dashboard", repo: "smart-home-dashboard", stack: ["React", "Vite", "Firebase"],
+    icon: "🏡", name: "Smart Home Dashboard", repo: "smart-home-dashboard", shot: "assets/projects/smart-home-dashboard.webp", stack: ["React", "Vite", "Firebase"],
     desc: {
       en: "One dashboard for Tuya / Smart Life devices, connected cars (Volvo, Tesla, BYD and more), Google Nest, and Home Assistant.",
       es: "Un solo panel para dispositivos Tuya / Smart Life, carros conectados (Volvo, Tesla, BYD y más), Google Nest y Home Assistant.",
     },
   },
   {
-    icon: "🤖", name: "AI Interviewer", repo: "ai-interviewer", stack: ["React", "Firebase", "Gemini"],
+    icon: "🤖", name: "AI Interviewer", repo: "ai-interviewer", shot: "assets/projects/ai-interviewer.png", stack: ["React", "Firebase", "Gemini"],
     desc: {
       en: "An interview simulator that asks role-specific questions, adapts to the candidate's answers, and gives feedback at the end.",
       es: "Un simulador de entrevistas que hace preguntas según el cargo, se adapta a las respuestas del candidato y entrega retroalimentación al final.",
     },
   },
   {
-    icon: "🎓", name: "AI Course Generator", repo: "ai-course-generator", stack: ["TypeScript", "AI"],
+    icon: "🎓", name: "AI Course Generator", repo: "ai-course-generator", shot: "assets/projects/ai-course-generator.png", stack: ["TypeScript", "AI"],
     desc: {
       en: "Creators describe a course idea, AI proposes the outline, and every lesson is generated in the background. Students track progress and earn badges.",
       es: "Los creadores describen una idea de curso, la IA propone el temario y genera cada lección en segundo plano. Los estudiantes siguen su progreso y ganan insignias.",
@@ -645,7 +653,7 @@ const projects = [
     },
   },
   {
-    icon: "🧑‍💻", name: "Claude Agent Pool", repo: "claude-agent-pool", stack: ["TypeScript", "Claude Code"],
+    icon: "🧑‍💻", name: "Claude Agent Pool", repo: "claude-agent-pool", shot: "assets/projects/claude-agent-pool.jpg", stack: ["TypeScript", "Claude Code"],
     desc: {
       en: "A team of Claude agents that prioritizes a task, writes the spec, designs, builds, tests, reviews, and prepares a pull request — with a pixel-art office board and voice chat with the Director.",
       es: "Un equipo de agentes de Claude que prioriza una tarea, escribe la especificación, diseña, desarrolla, prueba, revisa y prepara un pull request — con un tablero de oficina en pixel art y chat por voz con el Director.",
@@ -767,6 +775,17 @@ function renderExpertise(lang) {
   );
 }
 
+// Screenshot preview shown above a project card on hover or keyboard focus.
+function projectShot(p, lang) {
+  const figure = el("figure", "project-shot");
+  const img = el("img");
+  img.src = p.shot;
+  img.alt = content[lang]["projects.shot"] + " " + p.name;
+  img.loading = "lazy"; img.decoding = "async";
+  figure.append(img);
+  return figure;
+}
+
 function renderProjects(lang) {
   const root = document.getElementById("project-grid");
   root.replaceChildren(
@@ -776,6 +795,7 @@ function renderProjects(lang) {
       link.href = "https://github.com/jestrade/" + p.repo;
       link.target = "_blank"; link.rel = "noopener noreferrer";
       card.append(el("div", "project-icon", p.icon), el("h3", null, p.name), el("p", null, pick(p.desc, lang)), chips(p.stack, "sm"), link);
+      if (p.shot) card.append(projectShot(p, lang));
       return card;
     })
   );
