@@ -92,6 +92,16 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 /* Sections */
 .section{padding:44px 0;border-top:1px solid var(--line)}
 .section-title{font-size:1.6rem;letter-spacing:-.04em;margin:0 0 24px}
+.section-toggle{all:unset;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border-radius:6px}
+.section-toggle:hover{color:var(--accent)}
+.section-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.section-toggle .chevron{width:.8em;height:.8em;color:var(--muted);transition:transform .2s}
+.section.collapsed .section-toggle .chevron{transform:rotate(-90deg)}
+.section.collapsed .section-title{margin-bottom:0}
+.section.collapsed > :not(.section-title),
+#about.collapsed .about-copy,
+#about.collapsed .about-grid > aside{display:none}
+#about.collapsed .about-grid{display:block}
 .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px}
 .about-copy p{font-size:1.03rem;color:var(--ink-2);margin:0 0 14px}
 .side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
@@ -168,6 +178,62 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .area{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 22px;border-top:3px solid var(--accent)}
 .area h3{margin:0 0 6px;font-size:1.02rem;letter-spacing:-.02em}
 .area p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* How I work: six steps on a loop (row 1 left to right, row 2 right to left) */
+.loop-wrap{--gap:34px;position:relative;margin:0 0 48px}
+.loop{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:var(--gap)}
+.loop-step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.loop-step:nth-child(1){grid-area:1/1}.loop-step:nth-child(2){grid-area:1/2}.loop-step:nth-child(3){grid-area:1/3}
+.loop-step:nth-child(4){grid-area:2/3}.loop-step:nth-child(5){grid-area:2/2}.loop-step:nth-child(6){grid-area:2/1}
+.loop-step:after{content:"\2192";position:absolute;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;line-height:1;z-index:1}
+.loop-step:nth-child(-n+2):after{right:calc(var(--gap)/-2 - 12px);top:50%;margin-top:-12px}
+.loop-step:nth-child(3):after{content:"\2193";bottom:calc(var(--gap)/-2 - 12px);left:50%;margin-left:-12px}
+.loop-step:nth-child(4):after,.loop-step:nth-child(5):after{content:"\2190";left:calc(var(--gap)/-2 - 12px);top:50%;margin-top:-12px}
+.loop-step:nth-child(6):after{display:none}
+.loop-num{font-family:Georgia,"Times New Roman",serif;font-size:1.9rem;line-height:1;color:var(--accent)}
+.loop-step h3{margin:0;font-size:1.02rem;letter-spacing:-.02em}
+.loop-step p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.loop-step .chips{margin-top:8px}
+.loop-note{position:absolute;left:calc((100% - 2*var(--gap))/6);top:50%;transform:translate(-50%,-50%);margin:0;padding:3px 12px;line-height:1.5;border-radius:100px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;z-index:1;display:none}
+@media(min-width:761px){.loop-note{display:block}}
+
+/* How I run experiments: steps next to an illustrative experiment card */
+.sub-title{font-size:1.2rem;letter-spacing:-.03em;margin:0 0 8px}
+.lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.lab-steps{list-style:none;margin:0;padding:0;counter-reset:lab;position:relative}
+.lab-steps:before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.lab-steps li{position:relative;counter-increment:lab;padding:0 0 20px 50px}
+.lab-steps li:last-child{padding-bottom:0}
+.lab-steps li:before{content:counter(lab);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:2px solid var(--accent);color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.lab-steps b{display:block;line-height:1.3;padding-top:5px}
+.lab-steps span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.lab-card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+.lab-head{display:flex;justify-content:space-between;align-items:center}
+.lab-kicker,.lab-label{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lab-label{display:block;margin-bottom:8px}
+.lab-status{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 11px;border-radius:100px}
+.lab-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.lab-hypothesis{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.7;color:var(--ink)}
+.slot{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:.86rem;font-weight:650;color:var(--accent);border:1px dashed var(--accent);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:.82rem;font-weight:700}
+.split > span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.split .control{background:var(--surface-2);color:var(--ink-2)}
+.split .variant{background:var(--accent);color:#fff}
+.lab-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.lab-chart .axis{stroke:var(--line);stroke-width:1}
+.lab-chart .start{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.lab-chart .line-control{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round}
+.lab-chart .line-variant{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.lab-chart .area-variant{fill:var(--accent-soft)}
+.lab-chart text{fill:var(--muted);font-size:10px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.lab-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.lab-legend span{display:inline-flex;align-items:center;gap:6px}
+.lab-legend i{width:14px;height:3px;border-radius:2px;background:var(--muted)}
+.lab-legend .key-variant i{background:var(--accent)}
+.lab-legend .note{margin-left:auto;font-style:italic}
+.decisions{display:flex;flex-wrap:wrap;gap:8px}
+.decision{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:100px;border:1px solid var(--line);font-size:.86rem;font-weight:650;color:var(--ink-2)}
+.decision.chosen{background:var(--accent);border-color:var(--accent);color:#fff}
 .closing p{max-width:820px;font-size:1.03rem;color:var(--ink-2);margin:0 0 14px}
 .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .edu{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
@@ -191,6 +257,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   .hero{grid-template-columns:1fr;gap:28px;padding:40px 0}
   .about-grid,.edu-grid{grid-template-columns:1fr;gap:24px}
   .job{grid-template-columns:1fr;gap:10px}
+  .loop-wrap{--gap:22px}
+  .loop{grid-template-columns:1fr;grid-auto-rows:auto}
+  .loop .loop-step{grid-area:auto}
+  .loop-step:after,.loop .loop-step:nth-child(n):after{content:"\2193";left:21px;right:auto;top:auto;bottom:calc(var(--gap)/-2 - 12px);margin:0 0 0 -12px}
+  .lab{grid-template-columns:1fr;gap:28px}
   .project-grid{grid-template-columns:1fr}
   .city.label-left span{left:auto;right:20px}
   .city.label-top span{left:50%;top:-20px;transform:translate(-50%,-50%)}
@@ -269,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   <section class="section" id="about">
     <div class="about-grid">
       <div>
-        <h2 class="section-title" data-i18n="about.title">About me</h2>
+        <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="about.title">About me</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
         <div class="about-copy">
           <p data-i18n="about.p1">I've contributed to the success of the companies I've worked for by taking products from early concepts to scalable, production-ready solutions. I've led engineering teams, shaped architectural decisions, mentored developers, and delivered features with a focus on reliability, performance, and maintainability.</p>
           <p data-i18n="about.p2">As a full-stack engineer, I've designed systems from scratch, built user interfaces and APIs, designed databases, established test suites, implemented observability, and configured AI harnesses. I also have experience with Business Intelligence and database administration, and I work closely with Product, Design, Marketing, and Data teams to validate ideas, run experiments, and deliver measurable business results.</p>
@@ -300,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   </section>
 
   <section class="section" id="expertise">
-    <h2 class="section-title" data-i18n="expertise.title">Key areas of expertise</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="expertise.title">Key areas of expertise</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <div class="expertise-grid" id="expertise-grid"></div>
     <div class="closing">
       <p data-i18n="expertise.closing1">Throughout my career, I've combined hands-on engineering with technical leadership to deliver high-impact features, improve development processes, and translate complex technical challenges into measurable business outcomes.</p>
@@ -308,20 +379,72 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
     </div>
   </section>
 
+  <section class="section" id="how-i-work">
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="how.title">How I work</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+    <p class="section-intro" data-i18n="how.intro">Every feature goes around the same loop, and what we learn after a release shapes the next spec.</p>
+    <div class="loop-wrap">
+      <ol class="loop" id="loop"></ol>
+    </div>
+
+    <h3 class="sub-title" data-i18n="exp.title">How I run experiments</h3>
+    <p class="section-intro" data-i18n="exp.intro"></p>
+    <div class="lab">
+      <ol class="lab-steps" id="lab-steps"></ol>
+      <div class="lab-card" aria-label="Illustrative experiment" data-i18n-attr="aria-label:exp.cardLabel">
+        <div class="lab-head">
+          <span class="lab-kicker" data-i18n="exp.card">Experiment</span>
+          <span class="lab-status" data-i18n="exp.status">Running</span>
+        </div>
+        <div>
+          <span class="lab-label" data-i18n="exp.hypothesisLabel">Hypothesis</span>
+          <p class="lab-hypothesis" id="lab-hypothesis"></p>
+        </div>
+        <div>
+          <span class="lab-label" data-i18n="exp.splitLabel">Traffic split</span>
+          <div class="split"><span class="control"><span data-i18n="exp.control">Control</span> · 50%</span><span class="variant"><span data-i18n="exp.variant">Variant</span> · 50%</span></div>
+        </div>
+        <div class="lab-chart">
+          <span class="lab-label" data-i18n="exp.chartLabel">Success metric over time</span>
+          <svg viewBox="0 0 320 120" aria-hidden="true">
+            <line class="axis" x1="0" y1="110" x2="320" y2="110"/>
+            <path class="area-variant" d="M96 78 C130 74 150 60 180 56 S 250 38 320 30 L320 110 L96 110 Z"/>
+            <path class="line-control" d="M0 82 C30 78 60 86 96 78 S 150 84 190 79 S 270 84 320 80"/>
+            <path class="line-variant" d="M96 78 C130 74 150 60 180 56 S 250 38 320 30"/>
+            <line class="start" x1="96" y1="8" x2="96" y2="110"/>
+            <text x="102" y="16" data-i18n="exp.start">Start</text>
+          </svg>
+          <div class="lab-legend">
+            <span><i></i><span data-i18n="exp.control">Control</span></span>
+            <span class="key-variant"><i></i><span data-i18n="exp.variant">Variant</span></span>
+            <span class="note" data-i18n="exp.illustrative">Illustrative, not real data</span>
+          </div>
+        </div>
+        <div>
+          <span class="lab-label" data-i18n="exp.decisionLabel">Decision</span>
+          <div class="decisions">
+            <span class="decision chosen">✓ <span data-i18n="exp.ship">Ship</span></span>
+            <span class="decision">↻ <span data-i18n="exp.iterate">Iterate</span></span>
+            <span class="decision">↩ <span data-i18n="exp.rollback">Roll back</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="experience">
-    <h2 class="section-title" data-i18n="experience.title">Experience</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="experience.title">Experience</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <div id="jobs"></div>
     <nav class="timeline" id="timeline" aria-label="Experience timeline"><ol></ol></nav>
   </section>
 
   <section class="section" id="projects">
-    <h2 class="section-title" data-i18n="projects.title">Selected projects</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="projects.title">Selected projects</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <div class="project-grid" id="project-grid"></div>
     <a class="more" href="https://github.com/jestrade?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="projects.more">See all repositories on GitHub ↗</a>
   </section>
 
   <section class="section" id="architecture">
-    <h2 class="section-title" data-i18n="architecture.title">Base architecture for new apps</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="architecture.title">Base architecture for new apps</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <p class="section-intro" data-i18n="architecture.intro">This is how I think about the minimum requirements for a new app. The diagram goes layer by layer, from clients and entry points through security, core services, the AI harness and data, to the cross-cutting services and operations that support them. Parts marked [optional] are added only when the app needs them.</p>
     <a class="diagram diagram-light" href="assets/architecture.svg" target="_blank" rel="noopener noreferrer">
       <img src="assets/architecture.svg" alt="Layered architecture diagram for new apps: clients, entry points, security, core services, AI harness, data, cross-cutting layer, and operations and platform" data-i18n-attr="alt:architecture.alt" width="1469" height="1709" loading="lazy" decoding="async" />
@@ -334,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   </section>
 
   <section class="section" id="places">
-    <h2 class="section-title" data-i18n="places.title">Work delivered to</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="places.title">Work delivered to</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <div class="map">
       <svg class="map-mesh" viewBox="0 0 1100 520" preserveAspectRatio="none" aria-hidden="true">
         <path fill-opacity="0.03" d="M306 263L313 259L296 248ZM252 229L272 244L284 233ZM238 213L266 218L248 202ZM197 175L214 193L232 183ZM1039 382L1036 376L1001 381ZM796 407L804 423L813 396ZM764 397L776 391L767 387ZM721 399L746 393L727 389ZM665 364L675 374L707 359ZM603 346L639 352L634 328ZM639 312L648 295L596 299ZM738 236L755 242L762 227ZM721 209L724 222L744 200ZM724 222L762 227L744 200ZM888 95L917 90L906 78ZM1031 12L1069 12L1069 -23ZM1100 4L1131 -23L1069 -23ZM993 12L1031 12L1008 -23ZM1031 12L1069 -23L1008 -23ZM31 -23L46 6L92 -23ZM46 6L78 15L92 -23ZM500 222L532 207L470 177ZM917 364L894 374L921 395ZM115 37L92 49L159 85ZM703 -23L642 -23L675 20ZM886 -23L825 -23L861 22ZM458 -23L397 -23L426 10ZM518 6L458 -23L426 10ZM553 28L560 76L621 43ZM423 43L369 22L401 70ZM336 244L361 260L425 233ZM361 260L420 266L425 233ZM675 20L621 43L678 52ZM813 396L804 423L847 401ZM831 378L813 396L847 401ZM115 37L159 85L184 40ZM125 140L144 156L200 118ZM921 395L917 445L959 400ZM678 52L621 43L646 73ZM809 33L737 21L741 50ZM785 63L809 33L741 50ZM678 52L708 83L741 50ZM235 26L214 -23L195 5ZM366 115L303 102L298 142ZM865 488L917 445L860 444ZM251 66L184 40L208 88ZM553 28L518 6L482 33ZM470 177L532 207L533 165ZM624 162L567 141L533 165ZM799 159L772 106L733 123ZM420 266L409 286L458 275ZM409 286L425 309L446 296ZM458 275L409 286L446 296ZM463 60L401 70L420 101ZM646 73L600 109L671 105ZM696 151L733 123L671 105ZM470 177L478 128L422 159ZM1039 382L1026 408L1055 410ZM1052 512L1011 481L991 518ZM497 276L458 275L477 290ZM298 142L257 187L321 180ZM1053 453L1026 408L969 436ZM861 22L809 33L836 74ZM603 346L634 328L596 327ZM634 328L639 312L596 327ZM639 312L596 299L596 327ZM571 303L552 327L596 327ZM596 299L571 303L596 327ZM470 177L422 159L416 194ZM871 369L847 401L889 403ZM369 22L336 -23L299 4ZM366 115L373 156L414 130ZM373 156L422 159L414 130ZM463 60L420 101L479 89ZM232 183L257 187L241 150ZM252 121L200 118L241 150ZM197 175L232 183L241 150ZM827 548L883 548L816 514ZM991 518L930 492L903 517ZM865 488L816 514L903 517ZM816 514L883 548L903 517ZM493 253L500 222L464 253ZM497 276L493 253L464 253ZM458 275L497 276L464 253ZM808 439L782 458L816 482ZM816 514L865 488L816 482ZM930 492L991 518L962 469ZM969 436L917 445L962 469ZM504 329L516 296L486 306ZM477 290L446 296L486 306ZM861 22L825 -23L782 7ZM764 -23L737 21L782 7ZM553 28L482 33L526 55ZM1026 408L1039 382L1003 400ZM969 436L1026 408L1003 400ZM600 109L567 141L648 134ZM871 291L849 305L901 308Z"/>
@@ -352,7 +475,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
   </section>
 
   <section class="section" id="education">
-    <h2 class="section-title" data-i18n="education.title">Education</h2>
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="education.title">Education</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <div class="edu-grid">
       <div class="edu"><b data-i18n="education.msc">M.Sc. Software Engineering and Computer Science</b><span><a href="https://uninorte.edu.co/" target="_blank" rel="noopener noreferrer">Universidad del Norte</a>, Colombia · 2007 – 2009</span></div>
       <div class="edu"><b data-i18n="education.bsc">B.Sc. Software Engineering</b><span><a href="https://uninorte.edu.co/" target="_blank" rel="noopener noreferrer">Universidad del Norte</a>, Colombia · 2001 – 2006</span></div>
@@ -411,6 +534,18 @@ const content = {
     "expertise.closing1": "Throughout my career, I've combined hands-on engineering with technical leadership to deliver high-impact features, improve development processes, and translate complex technical challenges into measurable business outcomes.",
     "expertise.closing2": "I'm passionate about building great products, applying AI to solve real-world problems, mentoring engineers, and continuously exploring better ways to design, build, and operate software.",
     "experience.title": "Experience",
+    "how.title": "How I work",
+    "how.intro": "Every feature goes around the same loop, and what we learn after a release shapes the next spec.",
+    "how.loop": "Learnings feed the next spec",
+    "exp.title": "How I run experiments",
+    "exp.intro": "I've led the technical side of revenue experiments, such as the Self-Service billing work at Handshake. Each one follows the same path, from a question to a decision.",
+    "exp.cardLabel": "Illustrative experiment",
+    "exp.card": "Experiment", "exp.status": "Running",
+    "exp.hypothesisLabel": "Hypothesis",
+    "exp.hypothesis": "If we [change X], then [metric Y] will [go up], because [reason Z].",
+    "exp.splitLabel": "Traffic split", "exp.control": "Control", "exp.variant": "Variant",
+    "exp.chartLabel": "Success metric over time", "exp.start": "Start", "exp.illustrative": "Illustrative, not real data",
+    "exp.decisionLabel": "Decision", "exp.ship": "Ship", "exp.iterate": "Iterate", "exp.rollback": "Roll back",
     "places.title": "Work delivered to", "places.newYork": "New York",
     "projects.title": "Selected projects", "projects.more": "See all repositories on GitHub ↗", "projects.view": "View on GitHub ↗", "projects.shot": "Screenshot of",
     "nav.architecture": "Architecture",
@@ -451,6 +586,18 @@ const content = {
     "expertise.closing1": "A lo largo de mi carrera he combinado la ingeniería práctica con el liderazgo técnico para entregar funcionalidades de alto impacto, mejorar los procesos de desarrollo y convertir retos técnicos complejos en resultados de negocio medibles.",
     "expertise.closing2": "Me apasiona construir grandes productos, aplicar la IA para resolver problemas reales, acompañar a otros ingenieros y explorar continuamente mejores formas de diseñar, construir y operar software.",
     "experience.title": "Experiencia",
+    "how.title": "Cómo trabajo",
+    "how.intro": "Cada funcionalidad recorre el mismo ciclo, y lo que aprendemos después de un lanzamiento da forma a la siguiente especificación.",
+    "how.loop": "Lo aprendido alimenta la siguiente spec",
+    "exp.title": "Cómo ejecuto experimentos",
+    "exp.intro": "He liderado la parte técnica de experimentos de ingresos, como el trabajo de facturación de Self-Service en Handshake. Cada uno sigue el mismo camino, de una pregunta a una decisión.",
+    "exp.cardLabel": "Experimento ilustrativo",
+    "exp.card": "Experimento", "exp.status": "En curso",
+    "exp.hypothesisLabel": "Hipótesis",
+    "exp.hypothesis": "Si [cambiamos X], entonces [la métrica Y] va a [subir], porque [razón Z].",
+    "exp.splitLabel": "División del tráfico", "exp.control": "Control", "exp.variant": "Variante",
+    "exp.chartLabel": "Métrica de éxito en el tiempo", "exp.start": "Inicio", "exp.illustrative": "Ilustrativo, no son datos reales",
+    "exp.decisionLabel": "Decisión", "exp.ship": "Lanzar", "exp.iterate": "Iterar", "exp.rollback": "Revertir",
     "places.title": "Trabajado entregado a", "places.newYork": "Nueva York",
     "projects.title": "Proyectos destacados", "projects.more": "Ver todos los repositorios en GitHub ↗", "projects.view": "Ver en GitHub ↗", "projects.shot": "Captura de pantalla de",
     "nav.architecture": "Arquitectura",
@@ -674,6 +821,93 @@ const projects = [
   },
 ];
 
+// "How I work" loop, in order: the last step feeds back into the first.
+const workflow = [
+  {
+    title: { en: "Understand", es: "Entender" },
+    desc: {
+      en: "I start from the business goal and work with Product, Design, and Data to refine requirements and surface edge cases and constraints early.",
+      es: "Parto del objetivo de negocio y trabajo con Producto, Diseño y Datos para refinar requisitos e identificar temprano casos límite y restricciones.",
+    },
+    tags: { en: ["Product", "Design", "Data"], es: ["Producto", "Diseño", "Datos"] },
+  },
+  {
+    title: { en: "Specify", es: "Especificar" },
+    desc: {
+      en: "I write the spec before the code. It becomes the shared contract for the team and for the AI agents that help build it.",
+      es: "Escribo la especificación antes del código. Se vuelve el contrato compartido del equipo y de los agentes de IA que ayudan a construirlo.",
+    },
+    tags: { en: ["Spec-driven", "AI"], es: ["Guiado por specs", "IA"] },
+  },
+  {
+    title: { en: "Design", es: "Diseñar" },
+    desc: {
+      en: "I pick the simplest architecture and design patterns that solve today's problem, starting from my base architecture for new apps.",
+      es: "Elijo la arquitectura y los patrones de diseño más simples que resuelven el problema de hoy, partiendo de mi arquitectura base para nuevas aplicaciones.",
+    },
+    tags: { en: ["Architecture", "Patterns"], es: ["Arquitectura", "Patrones"] },
+  },
+  {
+    title: { en: "Build", es: "Construir" },
+    desc: {
+      en: "I build end-to-end with AI agents, custom skills, and MCP tools, and write the tests as part of the change.",
+      es: "Construyo de punta a punta con agentes de IA, skills personalizadas y herramientas MCP, y escribo las pruebas como parte del cambio.",
+    },
+    tags: { en: ["AI agents", "Tests"], es: ["Agentes de IA", "Pruebas"] },
+  },
+  {
+    title: { en: "Ship & observe", es: "Lanzar y observar" },
+    desc: {
+      en: "I release and watch metrics, dashboards, and errors to catch issues before users report them.",
+      es: "Lanzo y sigo métricas, dashboards y errores para detectar problemas antes de que los usuarios los reporten.",
+    },
+    tags: { en: ["Observability"], es: ["Observabilidad"] },
+  },
+  {
+    title: { en: "Learn", es: "Aprender" },
+    desc: {
+      en: "I review feature performance and experiment results with the team and bring what we learn into the roadmap.",
+      es: "Reviso con el equipo el desempeño de la funcionalidad y los resultados de los experimentos, y llevo lo aprendido al roadmap.",
+    },
+    tags: { en: ["Data", "Experiments"], es: ["Datos", "Experimentos"] },
+  },
+];
+
+const experimentSteps = [
+  {
+    title: { en: "Hypothesis", es: "Hipótesis" },
+    desc: { en: "Write down what changes, which metric should move, and why.", es: "Escribo qué cambia, qué métrica debería moverse y por qué." },
+  },
+  {
+    title: { en: "Metrics", es: "Métricas" },
+    desc: {
+      en: "Agree with Product and Analytics on the success metric and the guardrail metrics that must not get worse.",
+      es: "Acuerdo con Producto y Analítica la métrica de éxito y las métricas de control que no deben empeorar.",
+    },
+  },
+  {
+    title: { en: "Split", es: "División" },
+    desc: {
+      en: "Assign users to control and variant, so the change is the only difference between the groups.",
+      es: "Asigno usuarios a control y variante, para que el cambio sea la única diferencia entre los grupos.",
+    },
+  },
+  {
+    title: { en: "Measure", es: "Medición" },
+    desc: {
+      en: "Let it run long enough to trust the numbers, then compare both groups.",
+      es: "Lo dejo correr el tiempo suficiente para confiar en los números y luego comparo ambos grupos.",
+    },
+  },
+  {
+    title: { en: "Decide", es: "Decisión" },
+    desc: {
+      en: "Ship it, iterate on it, or roll it back, and record what we learned.",
+      es: "Lo lanzo, lo itero o lo revierto, y dejo registrado lo aprendido.",
+    },
+  },
+];
+
 const expertise = [
   {
     title: { en: "Technical Leadership & Mentoring", es: "Liderazgo técnico y mentoría" },
@@ -844,6 +1078,42 @@ function renderExpertise(lang) {
 }
 
 // Screenshot preview shown above a project card on hover or keyboard focus.
+function renderWorkflow(lang) {
+  const loop = document.getElementById("loop");
+  loop.replaceChildren(
+    ...workflow.map((step, index) => {
+      const item = el("li", "loop-step");
+      item.append(
+        el("span", "loop-num", String(index + 1).padStart(2, "0")),
+        el("h3", null, pick(step.title, lang)),
+        el("p", null, pick(step.desc, lang)),
+        chips(pick(step.tags, lang), "sm")
+      );
+      return item;
+    })
+  );
+  const wrap = loop.parentElement;
+  wrap.querySelector(".loop-note")?.remove();
+  wrap.append(el("p", "loop-note", "↑ " + content[lang]["how.loop"]));
+}
+
+function renderExperiment(lang) {
+  document.getElementById("lab-steps").replaceChildren(
+    ...experimentSteps.map((step) => {
+      const item = el("li");
+      item.append(el("b", null, pick(step.title, lang)), el("span", null, pick(step.desc, lang)));
+      return item;
+    })
+  );
+  // "[...]" marks a blank in the hypothesis template, shown as a dashed slot.
+  const hypothesis = document.getElementById("lab-hypothesis");
+  hypothesis.replaceChildren(
+    ...content[lang]["exp.hypothesis"].split(/(\[[^\]]+\])/).filter(Boolean).map((part) =>
+      part.startsWith("[") ? el("span", "slot", part.slice(1, -1)) : document.createTextNode(part)
+    )
+  );
+}
+
 function projectShot(p, lang) {
   const figure = el("figure", "project-shot");
   const img = el("img");
@@ -887,6 +1157,8 @@ function setLanguage(lang) {
   });
   document.querySelectorAll(".tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.lang === lang)));
   renderExpertise(lang);
+  renderWorkflow(lang);
+  renderExperiment(lang);
   renderJobs(lang);
   renderProjects(lang);
   try { localStorage.setItem("lang", lang); } catch (e) {}
@@ -923,6 +1195,104 @@ document.querySelector(".tabs").addEventListener("keydown", (event) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage(initialLanguage());
+</script>
+<script>
+  // Collapsible sections. Every section starts collapsed (set here, so the page
+  // stays fully open without JavaScript) and opens with an animation the first
+  // time it scrolls into view. Its title button opens and closes it by hand.
+  const sections = [...document.querySelectorAll(".section")];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const EASE = "cubic-bezier(.2,.7,.2,1)";
+
+  // The parts of a section to hide and fade: everything beside the title, at
+  // every level between the title and the section (About nests its title in a grid).
+  function contentOf(section) {
+    const parts = [];
+    for (let node = section.querySelector(".section-title"); node !== section; node = node.parentElement) {
+      for (const sibling of node.parentElement.children) if (sibling !== node) parts.push(sibling);
+    }
+    return parts;
+  }
+
+  function setExpanded(section, expanded) {
+    section.querySelector(".section-toggle").setAttribute("aria-expanded", String(expanded));
+  }
+
+  // Animate the section's height between its state before and after `change`.
+  function animateHeight(section, change, duration) {
+    const from = section.getBoundingClientRect().height;
+    change();
+    const to = section.getBoundingClientRect().height;
+    section.style.overflow = "hidden";
+    const animation = section.animate({ height: [`${from}px`, `${to}px`] }, { duration, easing: EASE });
+    animation.onfinish = animation.oncancel = () => { section.style.overflow = ""; };
+    return animation;
+  }
+
+  function expand(section, animate = true) {
+    observer.unobserve(section);
+    if (section.querySelector(".section-toggle").getAttribute("aria-expanded") === "true") return;
+    setExpanded(section, true);
+    // Stopping a collapse that is still running leaves the section open.
+    section.getAnimations().forEach((animation) => animation.cancel());
+    if (!section.classList.contains("collapsed")) return;
+    if (!animate || reduceMotion.matches) { section.classList.remove("collapsed"); return; }
+    animateHeight(section, () => section.classList.remove("collapsed"), 650);
+    contentOf(section).forEach((part, index) => {
+      part.animate(
+        { opacity: [0, 1], transform: ["translateY(16px)", "none"] },
+        { duration: 550, delay: 120 + index * 80, easing: EASE, fill: "backwards" }
+      );
+    });
+  }
+
+  function collapse(section) {
+    observer.unobserve(section);
+    setExpanded(section, false);
+    if (reduceMotion.matches) { section.classList.add("collapsed"); return; }
+    section.getAnimations().forEach((animation) => animation.cancel());
+    // Measure the collapsed height, then shrink with the content still shown.
+    const animation = animateHeight(section, () => {
+      section.classList.add("collapsed");
+      section.getBoundingClientRect();
+      section.classList.remove("collapsed");
+    }, 400);
+    animation.onfinish = () => { section.style.overflow = ""; section.classList.add("collapsed"); };
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) expand(entry.target); });
+  }, { rootMargin: "0px 0px -25% 0px" });
+
+  sections.forEach((section) => {
+    section.classList.add("collapsed");
+    setExpanded(section, false);
+    observer.observe(section);
+    const button = section.querySelector(".section-toggle");
+    button.addEventListener("click", () => {
+      button.getAttribute("aria-expanded") === "true" ? collapse(section) : expand(section);
+    });
+  });
+
+  // A link to something further down opens every section up to it at once, so
+  // the page doesn't grow while the browser scrolls and the jump lands on target.
+  function openUpTo(hash) {
+    const target = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    const own = target.closest(".section");
+    sections.forEach((section) => {
+      const before = section.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+      if (section === own) expand(section);
+      else if (before && !section.contains(target)) expand(section, false);
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) openUpTo(link.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", () => openUpTo(location.hash));
+  openUpTo(location.hash);
 </script>
 <script>
   // Send a GA4 event for every link click (event delegation: one listener covers
