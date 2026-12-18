@@ -197,8 +197,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .loop-note{position:absolute;left:calc((100% - 2*var(--gap))/6);top:50%;transform:translate(-50%,-50%);margin:0;padding:3px 12px;line-height:1.5;border-radius:100px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;z-index:1;display:none}
 @media(min-width:761px){.loop-note{display:block}}
 
-/* How I run experiments: steps next to an illustrative experiment card */
-.sub-title{font-size:1.2rem;letter-spacing:-.03em;margin:0 0 8px}
+/* What I enjoy doing: experiment steps next to an illustrative experiment card */
 .lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
 .lab-steps{list-style:none;margin:0;padding:0;counter-reset:lab;position:relative}
 .lab-steps:before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
@@ -379,14 +378,17 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify
     </div>
   </section>
 
-  <section class="section" id="how-i-work">
+  <!-- Hidden for now: remove the "hidden" attribute to show it again. -->
+  <section class="section" id="how-i-work" hidden>
     <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="how.title">How I work</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <p class="section-intro" data-i18n="how.intro">Every feature goes around the same loop, and what we learn after a release shapes the next spec.</p>
     <div class="loop-wrap">
       <ol class="loop" id="loop"></ol>
     </div>
+  </section>
 
-    <h3 class="sub-title" data-i18n="exp.title">How I run experiments</h3>
+  <section class="section" id="what-i-enjoy">
+    <h2 class="section-title"><button type="button" class="section-toggle" aria-expanded="true"><span data-i18n="exp.title">What I enjoy doing</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
     <p class="section-intro" data-i18n="exp.intro"></p>
     <div class="lab">
       <ol class="lab-steps" id="lab-steps"></ol>
@@ -537,7 +539,7 @@ const content = {
     "how.title": "How I work",
     "how.intro": "Every feature goes around the same loop, and what we learn after a release shapes the next spec.",
     "how.loop": "Learnings feed the next spec",
-    "exp.title": "How I run experiments",
+    "exp.title": "What I enjoy doing",
     "exp.intro": "I've led the technical side of revenue experiments, such as the Self-Service billing work at Handshake. Each one follows the same path, from a question to a decision.",
     "exp.cardLabel": "Illustrative experiment",
     "exp.card": "Experiment", "exp.status": "Running",
@@ -589,7 +591,7 @@ const content = {
     "how.title": "Cómo trabajo",
     "how.intro": "Cada funcionalidad recorre el mismo ciclo, y lo que aprendemos después de un lanzamiento da forma a la siguiente especificación.",
     "how.loop": "Lo aprendido alimenta la siguiente spec",
-    "exp.title": "Cómo ejecuto experimentos",
+    "exp.title": "Lo que disfruto hacer",
     "exp.intro": "He liderado la parte técnica de experimentos de ingresos, como el trabajo de facturación de Self-Service en Handshake. Cada uno sigue el mismo camino, de una pregunta a una decisión.",
     "exp.cardLabel": "Experimento ilustrativo",
     "exp.card": "Experimento", "exp.status": "En curso",
